@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { guideCategories } from '../../data/site';
+
+const guides = (await getCollection('guides')).sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+---
+<SiteLayout title="Roblox guides for players, creators and families" description="Independent Roblox guides on choosing experiences, account safety, family settings, game design, development and publishing." active="guides">
+  <section class="page-hero">
+    <div class="shell">
+      <div class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Guides</span></div>
+      <span class="eyebrow">Players / families / creators</span>
+      <h1>Useful notes for the next time you play, make or help someone play.</h1>
+      <p class="lede">Search by question or filter by topic. Platform details link to Roblox’s official help; design and session advice is clearly presented as editorial guidance.</p>
+      <label class="search-bar"><span aria-hidden="true">⌕</span><span class="sr-only">Search guides</span><input id="guide-search" type="search" placeholder="Search a topic or question" autocomplete="off" /></label>
+    </div>
+  </section>
+  <section class="section section-paper">
+    <div class="shell">
+      <div class="filter-row" role="group" aria-label="Filter guides by topic">
+        {guideCategories.map((category, index) => <button class="filter-button" type="button" data-filter={category.value} aria-pressed={index === 0 ? 'true' : 'false'}>{category.name}</button>)}
+      </div>
+      <p class="results-count" id="guide-results" aria-live="polite">{guides.length} guides</p>
+      <div class="guide-grid" id="guide-grid">
+        {guides.map((guide) => <GuideCard title={guide.data.title} description={guide.data.description} category={guide.data.category} readingTime={guide.data.readingTime} href={'/guides/' + guide.id + '/'} featured={guide.data.featured} />)}
+      </div>
+      <p class="empty-state" id="guide-empty" hidden>No guides match those filters. Try a different topic or clear the search.</p>
+    </div>
+  </section>
+</SiteLayout>
+<script>
+  import '../../scripts/guides-filter.js';
+</script>

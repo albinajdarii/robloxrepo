@@ -1,0 +1,109 @@
+---
+import '../styles/global.css';
+import { brand } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  active?: string;
+  kind?: 'website' | 'article';
+  noIndex?: boolean;
+}
+
+const { title, description, active = '', kind = 'website', noIndex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, brand.url).toString();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10161f" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="CreatorQuest Lab" href="/rss.xml" />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content={kind === 'article' ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={brand.name} />
+    <meta name="twitter:card" content="summary" />
+    <title>{title} | {brand.name}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner shell">
+        <a class="brand" href="/" aria-label="CreatorQuest Lab home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span class="brand-copy"><strong>CreatorQuest</strong><small>ROBLOX PLAY &amp; CREATE</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="sr-only">Open navigation</span>
+          <span class="menu-lines" aria-hidden="true"></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="/players/" class:list={{ 'nav-active': active === 'players' }}>For players</a>
+          <a href="/guides/" class:list={{ 'nav-active': active === 'guides' }}>Guides</a>
+          <a href="/tools/" class:list={{ 'nav-active': active === 'tools' }}>Tools</a>
+          <a href="/about/" class:list={{ 'nav-active': active === 'about' }}>About</a>
+          <a class="nav-cta" href="/tools/experience-finder/">Find a play style <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-main">
+        <div class="footer-brand">
+          <a class="brand brand-light" href="/">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            <span class="brand-copy"><strong>CreatorQuest</strong><small>ROBLOX PLAY &amp; CREATE</small></span>
+          </a>
+          <p>Clear guides and thoughtful tools for Roblox players, creators and families.</p>
+        </div>
+        <div class="footer-column">
+          <h2>Explore</h2>
+          <a href="/players/">Player hub</a>
+          <a href="/guides/">All guides</a>
+          <a href="/tools/">All tools</a>
+          <a href="/tools/experience-finder/">Playstyle Finder</a>
+        </div>
+        <div class="footer-column">
+          <h2>About the site</h2>
+          <a href="/about/">About this project</a>
+          <a href="/editorial/">Editorial standards</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms and disclaimer</a>
+          <a href="/contact/">Contact and corrections</a>
+        </div>
+        <div class="footer-note">
+          <span class="eyebrow">Independent by design</span>
+          <p>CreatorQuest Lab is an independent community resource. It is not affiliated with or endorsed by Roblox Corporation.</p>
+          <a class="rss-link" href="/rss.xml">Follow new guides <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="shell footer-bottom">
+        <span>&copy; {new Date().getFullYear()} CreatorQuest Lab</span>
+        <span>Built for people who play and make.</span>
+      </div>
+    </footer>
+    <script>
+      const menuButton = document.querySelector('.menu-toggle');
+      const navigation = document.querySelector('#primary-nav');
+      menuButton?.addEventListener('click', () => {
+        const open = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!open));
+        navigation?.classList.toggle('nav-open', !open);
+      });
+      navigation?.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element) || !event.target.closest('a')) return;
+        menuButton?.setAttribute('aria-expanded', 'false');
+        navigation.classList.remove('nav-open');
+      });
+    </script>
+  </body>
+</html>

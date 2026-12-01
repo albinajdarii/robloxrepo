@@ -1,0 +1,19 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  description: string;
+  href: string;
+  label: string;
+  tone?: 'lavender' | 'lime' | 'blue' | 'coral';
+}
+const { number, title, description, href, label, tone = 'lavender' } = Astro.props;
+const toneClass = tone === 'lime' ? 'tone-lime' : tone === 'blue' ? 'tone-blue' : tone === 'coral' ? 'tone-coral' : 'tone-lavender';
+---
+<a class:list={['tool-card', toneClass]} href={href}>
+  <span class="tool-number">{number}</span>
+  <span class="tool-label">{label}</span>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <span class="tool-arrow" aria-hidden="true">&rarr;</span>
+</a>

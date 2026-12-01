@@ -1,0 +1,33 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Squad Session Studio" description="Build a fair Roblox game-night schedule around your group size and available time. Runs in your browser; no account or usernames needed." active="tools">
+  <section class="page-hero"><div class="shell"><div class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Session Studio</span></div><span class="eyebrow">Player tool / 02</span><h1>Give everyone a turn at the choice.</h1><p class="lede">Choose your group size, time and mood. Get a light run sheet with room to switch games, pause and finish together.</p></div></section>
+  <section class="section section-ink"><div class="shell">
+    <div class="finder-shell">
+      <form id="session-form" class="interactive-form">
+        <div class="form-intro"><span class="step-mark">02</span><div><h2>Set up the session</h2><p>This is a plan for the group, not an invite. No usernames are required.</p></div></div>
+        <div class="form-grid">
+          <label><span class="field-label">Time available</span><select class="field-control" name="duration"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></label>
+          <label><span class="field-label">Group size</span><select class="field-control" name="group"><option value="solo">1 player</option><option value="small">2–4 players</option><option value="large">5–8 players</option></select></label>
+          <label><span class="field-label">What sounds good?</span><select class="field-control" name="goal"><option value="team">Work together</option><option value="relaxed">Keep it relaxed</option><option value="competitive">Compete in short rounds</option><option value="explore">Explore something new</option></select></label>
+          <label><span class="field-label">How should the next pick happen?</span><select class="field-control" name="rotation"><option value="rotate">Rotate the chooser</option><option value="vote">Quick group vote</option><option value="host">One host picks each block</option></select></label>
+        </div>
+        <button class="button button-primary" type="submit">Make the run sheet <span aria-hidden="true">→</span></button>
+      </form>
+      <section id="session-result" class="interactive-result" aria-live="polite" aria-atomic="true" hidden>
+        <div class="result-heading"><div><span class="eyebrow">Your run sheet</span><h2 id="session-title"></h2></div><button class="button-small" id="session-reset" type="button">Change plan</button></div>
+        <ol class="schedule-list" id="session-schedule"></ol>
+        <div class="schedule-actions"><button class="button-small primary" id="copy-session" type="button">Copy run sheet</button><button class="button-small" id="download-session" type="button">Download text</button><span id="session-status" aria-live="polite"></span></div>
+        <textarea class="sr-only" id="session-text" readonly aria-label="Generated run sheet text"></textarea>
+      </section>
+    </div>
+    <div class="tool-intro-grid">
+      <div class="tool-callout"><h2>Keep the plan flexible</h2><p>The schedule divides time into a welcome, two play blocks, a pause and a finish. If a game is not working for someone, switch early.</p></div>
+      <div class="tool-callout"><h2>Private by design</h2><p>Your choices are processed in this page and are not saved or sent to a server. The download is created on your device.</p></div>
+    </div>
+  </div></section>
+</SiteLayout>
+<script>
+  import '../../../scripts/session-studio.js';
+</script>

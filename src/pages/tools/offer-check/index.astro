@@ -1,0 +1,34 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Roblox Offer Red-Flag Check" description="Review common warning signs in a Roblox reward or Robux offer without entering a link, username or account details." active="tools">
+  <section class="page-hero"><div class="shell"><div class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Offer Red-Flag Check</span></div><span class="eyebrow">Safety tool / 01</span><h1>Pause before you follow the reward.</h1><p class="lede">Check for common warning signs in a message or offer. This page does not inspect links or prove that anything is safe.</p></div></section>
+  <section class="section section-ink"><div class="shell">
+    <div class="finder-shell safety-shell">
+      <form id="offer-check" class="interactive-form">
+        <div class="form-intro"><span class="step-mark">!</span><div><h2>Did the offer do any of these?</h2><p>Check every statement that matches. You do not need to paste the message here.</p></div></div>
+        <div class="risk-list">
+          <label class="risk-item"><input type="checkbox" data-risk="reward" /><span><strong>Promised free Robux, a subscription or valuable items</strong><small>Especially through a generator, survey, external site or “secret claim” step.</small></span></label>
+          <label class="risk-item"><input type="checkbox" data-risk="credentials" /><span><strong>Asked for a password, cookie, verification code or backup code</strong><small>Roblox Support says not to share these account details.</small></span></label>
+          <label class="risk-item"><input type="checkbox" data-risk="install" /><span><strong>Asked me to install a file, extension or tool to collect a reward</strong><small>Do not install unknown software or paste commands to prove account ownership.</small></span></label>
+          <label class="risk-item"><input type="checkbox" data-risk="pressure" /><span><strong>Used a countdown, threat or urgent warning to rush me</strong><small>Pause and open Roblox directly instead of using the message link.</small></span></label>
+          <label class="risk-item"><input type="checkbox" data-risk="offplatform" /><span><strong>Asked me to trade or pay through a separate website or person</strong><small>Do not rely on promises made outside an official Roblox feature.</small></span></label>
+        </div>
+        <div class="check-actions"><button class="button button-primary" type="submit">Review the warning signs <span aria-hidden="true">→</span></button><button class="button-small" type="reset" id="offer-reset">Clear checks</button></div>
+      </form>
+      <section id="offer-result" class="interactive-result risk-result" aria-live="polite" aria-atomic="true" hidden>
+        <span class="eyebrow" id="offer-result-label">Result</span><h2 id="offer-result-title"></h2><p id="offer-result-copy"></p>
+        <ul id="offer-next-steps"></ul>
+        <p class="small-note">This checklist cannot verify a specific message or webpage. If unsure, close it and open the official Roblox app or type roblox.com yourself.</p>
+        <a class="text-link" href="/guides/spot-a-fake-free-robux-offer/">Read the full safety guide <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+    <div class="tool-intro-grid">
+      <div class="tool-callout"><h2>No link or account details</h2><p>The check uses only the boxes you select in this browser. It never asks for a username, password, URL or message text.</p></div>
+      <div class="tool-callout"><h2>Need to recover an account?</h2><p>Open <a class="inline-link" href="https://en.help.roblox.com/hc/en-us/articles/203313380-Keep-Your-Account-Safe" target="_blank" rel="noopener noreferrer">Roblox Support’s account safety guide</a> directly.</p></div>
+    </div>
+  </div></section>
+</SiteLayout>
+<script>
+  import '../../../scripts/offer-check.js';
+</script>

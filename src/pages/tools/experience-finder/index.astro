@@ -1,0 +1,33 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Roblox Playstyle Finder" description="Choose a Roblox experience style by group size, time and mood. This free finder uses no account or live catalog data." active="tools">
+  <section class="page-hero"><div class="shell"><div class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Playstyle Finder</span></div><span class="eyebrow">Player tool / 01</span><h1>Find a direction, not another endless list.</h1><p class="lede">Tell us about the session you have in mind. The finder suggests experience styles and search phrases—not specific games or a live ranking.</p></div></section>
+  <section class="section section-ink"><div class="shell">
+    <div class="finder-shell">
+      <form id="experience-finder" class="interactive-form">
+        <div class="form-intro"><span class="step-mark">01</span><div><h2>What kind of session fits today?</h2><p>Pick the closest answer. There is no wrong combination.</p></div></div>
+        <div class="form-grid">
+          <label><span class="field-label">Players together</span><select class="field-control" name="group" required><option value="solo">Just me</option><option value="duo">2 players</option><option value="small">3–5 players</option><option value="large">6 or more</option></select></label>
+          <label><span class="field-label">Time available</span><select class="field-control" name="time" required><option value="short">About 15 minutes</option><option value="medium">About 30 minutes</option><option value="long">An hour or more</option></select></label>
+          <label><span class="field-label">The mood</span><select class="field-control" name="mood" required><option value="explore">Explore and discover</option><option value="team">Solve something together</option><option value="compete">A little competition</option><option value="creative">Make or build something</option><option value="relaxed">Keep it relaxed</option><option value="challenge">Practice a skill</option></select></label>
+          <label><span class="field-label">Main device</span><select class="field-control" name="device" required><option value="mixed">A mix of devices</option><option value="phone">Phone or tablet</option><option value="computer">Computer</option><option value="controller">Controller or console</option></select></label>
+        </div>
+        <button class="button button-primary" type="submit">Show my play styles <span aria-hidden="true">→</span></button>
+      </form>
+      <section id="finder-result" class="interactive-result" aria-live="polite" aria-atomic="true" hidden>
+        <div class="result-heading"><div><span class="eyebrow">Your shortlist</span><h2 id="finder-summary"></h2></div><button class="button-small" type="button" id="finder-reset">Change answers</button></div>
+        <div class="result-grid" id="finder-cards"></div>
+        <p class="privacy-note">These are search directions, not specific recommendations. Check each experience page, maturity label, controls and description before joining.</p>
+        <a class="button button-dark" href="https://www.roblox.com/discover" target="_blank" rel="noopener noreferrer">Open Roblox Discover <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <div class="tool-intro-grid">
+      <div class="tool-callout"><h2>What the finder sees</h2><p>Only the four choices above, processed in your browser. It does not send them to us, read your Roblox account or query a live Roblox catalog.</p></div>
+      <div class="tool-callout"><h2>For a group</h2><p>Use the <a class="inline-link" href="/tools/session-studio/">Squad Session Studio</a> to turn the available time into a simple, shared run sheet.</p></div>
+    </div>
+  </div></section>
+</SiteLayout>
+<script>
+  import '../../../scripts/experience-finder.js';
+</script>

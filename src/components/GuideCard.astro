@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  readingTime: string;
+  href: string;
+  featured?: boolean;
+}
+const { title, description, category, readingTime, href, featured = false } = Astro.props;
+---
+<article class:list={['guide-card', featured && 'guide-card-featured']} data-category={category}>
+  <a class="guide-card-link" href={href}>
+    <div class="guide-card-top">
+      <span class="tag">{category}</span>
+      <span class="read-time">{readingTime}</span>
+    </div>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <span class="text-link">Read the guide <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</article>

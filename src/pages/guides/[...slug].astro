@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const dateText = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(entry.data.updatedAt ?? entry.data.publishedAt);
+---
+<SiteLayout title={entry.data.title} description={entry.data.description} active="guides" kind="article">
+  <section class="page-hero article-hero">
+    <div class="shell">
+      <div class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a><span aria-hidden="true">/</span><span>{entry.data.category}</span></div>
+      <span class="eyebrow">{entry.data.category} / field note</span>
+      <h1>{entry.data.title}</h1><p class="lede">{entry.data.description}</p>
+      <div class="article-meta"><span><i class="meta-dot"></i>{entry.data.readingTime}</span><span><i class="meta-dot"></i>{entry.data.updatedAt ? 'Updated' : 'Published'} {dateText}</span><span><i class="meta-dot"></i>Independent guide</span></div>
+    </div>
+  </section>
+  <section class="page-body">
+    <div class="shell content-grid">
+      <article class="prose">
+        <Content />
+        {entry.data.sources.length > 0 && <aside class="source-list" aria-labelledby="source-heading"><h2 id="source-heading">Sources and further reading</h2><ul>{entry.data.sources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul></aside>}
+      </article>
+      <aside class="article-aside"><h2>Take the next step</h2><p>Keep exploring with a tool, another guide or the player hub.</p><a href="/players/">Open the Player Hub →</a><a href="/tools/">Browse all tools →</a><a href="/editorial/">Sources and corrections →</a></aside>
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import GuideCard from '../components/GuideCard.astro';
+import ToolCard from '../components/ToolCard.astro';
+
+const guides = await getCollection('guides');
+const homeGuideIds = [
+  'choose-a-roblox-experience-for-your-group',
+  'spot-a-fake-free-robux-offer',
+  'design-an-obby-difficulty-curve'
+];
+const homeGuides = homeGuideIds.flatMap((id) => {
+  const guide = guides.find((entry) => entry.id === id);
+  return guide ? [guide] : [];
+});
+---
+<SiteLayout title="Roblox guides and tools for players and creators" description="Independent Roblox player guides, account-safety resources and browser tools for choosing a play style, planning sessions and making experiences.">
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <div class="hero-kicker"><span class="kicker-dot"></span> Play / make / understand</div>
+        <h1>Make more of your <span class="accent">Roblox time.</span></h1>
+        <p class="hero-copy">Choose a game style for tonight, make a group session fairer, understand safety settings, or plan the experience you want to build.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/tools/experience-finder/">Find a play style <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="/players/">Explore player guides</a>
+        </div>
+        <div class="hero-meta"><span>Independent resource</span><span class="line"></span><span>For players, creators and families</span></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract illustration of play, exploration and creating">
+        <div class="orbit"></div><div class="orbit orbit-two"></div>
+        <span class="orb-label label-build">01 / Play</span>
+        <span class="orb-label label-test">02 / Explore</span>
+        <span class="orb-label label-share">03 / Create</span>
+        <div class="world-card">
+          <div class="world-card-head"><span>Session sketch / 01</span><strong>Choose</strong></div>
+          <div class="block-world" aria-hidden="true">
+            <span class="platform platform-one"></span><span class="platform platform-two"></span><span class="platform platform-three"></span><span class="player-dot"></span>
+          </div>
+          <div class="world-card-foot"><span>FIND A FIT · SHARE THE PICK</span><b>One session</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-ink">
+    <div class="shell">
+      <div class="section-head">
+        <div><span class="eyebrow">One platform / many ways to take part</span><h2>Start from what you<br />want to do today.</h2></div>
+        <p>Roblox means different things to different people. Start with the reason you arrived, then use the guide or tool that fits.</p>
+      </div>
+      <div class="pathway">
+        <article class="pathway-step"><span class="step-mark">01</span><span class="step-arrow" aria-hidden="true">→</span><h3>Find a session</h3><p>Use mood, group size and available time to get a few useful directions for your next search.</p><a class="text-link" href="/players/">Player hub <span aria-hidden="true">→</span></a></article>
+        <article class="pathway-step"><span class="step-mark">02</span><span class="step-arrow" aria-hidden="true">→</span><h3>Keep play safer</h3><p>Understand content labels, account-safety basics and family settings through linked official sources.</p><a class="text-link" href="/guides/understand-roblox-content-maturity-labels/">Read a player guide <span aria-hidden="true">→</span></a></article>
+        <article class="pathway-step"><span class="step-mark">03</span><span class="step-arrow" aria-hidden="true">→</span><h3>Make something</h3><p>Plan a level, test a first session and turn a loose creator idea into a reviewable draft.</p><a class="text-link" href="/guides/">Browse maker guides <span aria-hidden="true">→</span></a></article>
+      </div>
+    </div>
+  </section>
+  <section class="section section-paper">
+    <div class="shell">
+      <div class="section-head">
+        <div><span class="eyebrow">Useful tools / no Roblox login</span><h2>Pick a direction.<br />Make a plan.</h2></div>
+        <p>Player tools do not read Roblox’s live catalog or save your answers. Creator drafts stay in your browser until you export them.</p>
+      </div>
+      <div class="tool-grid">
+        <ToolCard number="PLAY / 01" label="Player discovery" title="Playstyle Finder" description="Turn your group, time and mood into experience styles you can search for." href="/tools/experience-finder/" tone="lavender" />
+        <ToolCard number="PLAY / 02" label="Play with friends" title="Squad Session Studio" description="Make a simple run sheet that gives everyone a turn and leaves room to switch." href="/tools/session-studio/" tone="lime" />
+        <ToolCard number="CREATE / 01" label="Maker planning" title="Obby Planner" description="Sketch the challenge rhythm, stage purpose and useful checkpoints." href="/tools/obby-planner/" tone="blue" />
+      </div>
+      <div class="home-guide-link"><a class="text-link" href="/tools/">See all five tools <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+  <section class="section section-ink">
+    <div class="shell split-quote">
+      <blockquote>Good advice helps you make the <em>next choice</em>.</blockquote>
+      <div class="split-quote-copy">
+        <p>CreatorQuest Lab is an independent guide and tool site for players, creators and families. Platform details link to Roblox’s own support or creator documentation; design recommendations are presented as suggestions.</p>
+        <p>Tools do not connect to Roblox or ask for account details. We do not publish exploit scripts or promises of free items.</p>
+        <a class="text-link" href="/editorial/">How we handle sources and corrections <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="section section-paper">
+    <div class="shell">
+      <div class="section-head">
+        <div><span class="eyebrow">Field notes / useful starting points</span><h2>Guides for the next<br />question you have.</h2></div>
+        <p>Independent explainers for finding a good fit, keeping accounts safe, planning play and making better experiences.</p>
+      </div>
+      <div class="guide-grid">
+        {homeGuides.map((guide, index) => <GuideCard title={guide.data.title} description={guide.data.description} category={guide.data.category} readingTime={guide.data.readingTime} href={'/guides/' + guide.id + '/'} featured={index === 1} />)}
+      </div>
+      <div class="home-guide-link"><a class="text-link" href="/guides/">See all field notes <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+</SiteLayout>

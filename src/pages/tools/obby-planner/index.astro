@@ -1,0 +1,54 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+
+const initialStages = [
+  { purpose: 'Show the landing area', pressure: 'Gentle', minutes: 1, checkpoint: false },
+  { purpose: 'Practice one timing idea', pressure: 'Steady', minutes: 2, checkpoint: true },
+  { purpose: 'Read a moving obstacle', pressure: 'Steady', minutes: 2, checkpoint: false },
+  { purpose: 'Combine familiar skills', pressure: 'Focused', minutes: 3, checkpoint: true },
+  { purpose: 'Finish with a clear payoff', pressure: 'Gentle', minutes: 1, checkpoint: false }
+];
+---
+<SiteLayout title="Obby Planner" description="Plan stages, challenge rhythm and checkpoints with a free browser-based obby planning tool." active="tools">
+  <section class="page-hero"><div class="shell"><div class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Obby Planner</span></div><span class="eyebrow">Tool / 01 · level design</span><h1>Sketch the route before you decorate it.</h1><p class="lede">Name each stage, note what the player is learning, and see where the challenge rises or gets a chance to breathe.</p></div></section>
+  <section class="section section-ink"><div class="shell">
+    <div class="tool-intro-grid">
+      <div class="tool-callout"><h2>Start with a job for each stage</h2><p>“Teach timing” is more useful than “blue room.” Keep the note about the player’s decision; the art can come later.</p></div>
+      <div class="tool-callout"><h2>Your draft stays on this device</h2><p>The planner saves in local browser storage. Export JSON or CSV to keep a copy before switching devices or clearing browser data.</p></div>
+    </div>
+    <section class="planner-shell" aria-labelledby="planner-title">
+      <div class="planner-top"><div><h2 id="planner-title">Route draft</h2><p>Adjust the example or build a route from scratch.</p></div>
+        <div class="planner-actions"><button class="button-small" type="button" id="export-json">Export JSON</button><button class="button-small" type="button" id="export-csv">Export CSV</button><button class="button-small" type="button" id="reset-plan">Reset draft</button><button class="button-small primary" type="button" id="add-stage">Add stage</button></div>
+      </div>
+      <div class="planner-summary" aria-live="polite"><div class="summary-cell"><span>Stages</span><strong id="summary-stages">5</strong></div><div class="summary-cell"><span>Checkpoints</span><strong id="summary-checkpoints">2</strong></div><div class="summary-cell"><span>Estimated route</span><strong id="summary-time">9 min</strong></div></div>
+      <div class="level-list" id="level-list" aria-label="Obby stages">
+        {initialStages.map((stage, index) => <article class="level-row" data-level-row>
+          <span class="level-index" data-level-index>0{index + 1}</span>
+          <label class="field-purpose"><span class="field-label">Stage purpose</span><input class="field-control" data-field="purpose" value={stage.purpose} maxlength="80" /></label>
+          <label><span class="field-label">Challenge</span><select class="field-control" data-field="pressure"><option selected={stage.pressure === 'Gentle'}>Gentle</option><option selected={stage.pressure === 'Steady'}>Steady</option><option selected={stage.pressure === 'Focused'}>Focused</option></select></label>
+          <label class="field-time"><span class="field-label">Minutes</span><input class="field-control" data-field="minutes" type="number" min="0" max="99" value={stage.minutes} /></label>
+          <label class="field-check"><input data-field="checkpoint" type="checkbox" checked={stage.checkpoint} /> Checkpoint</label>
+          <div class="row-buttons"><button class="icon-button" type="button" data-action="up" aria-label={'Move stage ' + (index + 1) + ' up'}>↑</button><button class="icon-button" type="button" data-action="down" aria-label={'Move stage ' + (index + 1) + ' down'}>↓</button><button class="icon-button" type="button" data-action="remove" aria-label={'Remove stage ' + (index + 1)}>×</button></div>
+        </article>)}
+      </div>
+      <template id="stage-template">
+        <article class="level-row" data-level-row>
+          <span class="level-index" data-level-index></span>
+          <label class="field-purpose"><span class="field-label">Stage purpose</span><input class="field-control" data-field="purpose" maxlength="80" /></label>
+          <label><span class="field-label">Challenge</span><select class="field-control" data-field="pressure"><option>Gentle</option><option>Steady</option><option>Focused</option></select></label>
+          <label class="field-time"><span class="field-label">Minutes</span><input class="field-control" data-field="minutes" type="number" min="0" max="99" value="1" /></label>
+          <label class="field-check"><input data-field="checkpoint" type="checkbox" /> Checkpoint</label>
+          <div class="row-buttons"><button class="icon-button" type="button" data-action="up" aria-label="Move stage up">↑</button><button class="icon-button" type="button" data-action="down" aria-label="Move stage down">↓</button><button class="icon-button" type="button" data-action="remove" aria-label="Remove stage">×</button></div>
+        </article>
+      </template>
+      <div class="planner-foot"><span class="privacy-note"><span aria-hidden="true">●</span><span>Saved only in this browser. Exports are created on your device and are not uploaded.</span></span><span id="planner-status" aria-live="polite">Draft ready</span></div>
+    </section>
+    <div class="tool-intro-grid">
+      <div class="tool-callout"><h2>What this planner cannot decide</h2><p>It cannot measure whether a jump feels fair, whether the camera reveals the landing, or whether a checkpoint is placed at the right moment. Use the outline to guide a playtest, then revise from what you observe.</p></div>
+      <div class="tool-callout"><h2>Next reading</h2><p>Read <a class="inline-link" href="/guides/design-an-obby-difficulty-curve/">Design an obby difficulty curve before you place the parts</a> for a simple way to plan challenge and recovery.</p></div>
+    </div>
+  </div></section>
+</SiteLayout>
+<script>
+  import '../../../scripts/obby-planner.js';
+</script>

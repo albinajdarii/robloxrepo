@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ToolCard from '../../components/ToolCard.astro';
+---
+<SiteLayout title="Free Roblox player and creator tools" description="Browser-based tools for finding a play style, planning a group session, checking suspicious offers and designing or reviewing experiences." active="tools">
+  <section class="page-hero"><div class="shell"><div class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Tools</span></div><span class="eyebrow">Player tools / creator tools / no account</span><h1>Useful tools for the next thing you want to do.</h1><p class="lede">Choose a direction for tonight, share the decision with friends, check an offer, or turn a creator idea into a plan.</p></div></section>
+  <section class="section section-paper"><div class="shell">
+    <div class="tool-grid">
+      <ToolCard number="TOOL / 01" label="Level design" title="Obby Planner" description="Lay out stages, sketch the difficulty rhythm, and decide where checkpoints help the player recover." href="/tools/obby-planner/" tone="lavender" />
+      <ToolCard number="TOOL / 02" label="Release planning" title="Launch Checklist" description="Track the final review, from first-run clarity to the device check." href="/tools/launch-checklist/" tone="lime" />
+      <ToolCard number="PLAY / 01" label="Find a game style" title="Playstyle Finder" description="Match group size, mood and time to useful experience-style search phrases." href="/tools/experience-finder/" tone="blue" />
+      <ToolCard number="PLAY / 02" label="Plan with friends" title="Squad Session Studio" description="Create a balanced run sheet with choice rotation, two play blocks and a pause." href="/tools/session-studio/" tone="coral" />
+      <ToolCard number="SAFETY / 01" label="Check an offer" title="Offer Red-Flag Check" description="Review scam warning signs without entering a link or account information." href="/tools/offer-check/" tone="lavender" />
+    </div>
+    <div class="tool-intro-grid">
+      <div class="tool-callout"><h2>No Roblox login</h2><p>None of these tools connects to Roblox or asks for account credentials. Finder and session choices are processed in the page; the offer check never asks you to paste a message or URL.</p></div>
+      <div class="tool-callout"><h2>What gets saved</h2><p>The Obby Planner and Launch Checklist save drafts in this browser. The new player tools do not save your answers. Export creates a file on your device.</p></div>
+    </div>
+  </div></section>
+</SiteLayout>

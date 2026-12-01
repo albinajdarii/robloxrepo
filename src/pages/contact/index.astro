@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { contactEmail } from '../../data/site';
+const hasContact = contactEmail !== 'CONTACT_EMAIL_TO_BE_ADDED';
+---
+<SiteLayout title="Contact and corrections" description="Contact CreatorQuest Lab to report an inaccurate guide, suggest a topic or ask about the browser tools.">
+  <section class="page-hero"><div class="shell"><div class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Contact</span></div><span class="eyebrow">Corrections / questions</span><h1>Help keep the notes useful.</h1><p class="lede">If a platform detail has changed or a tool is behaving oddly, a specific note helps us find the right part to review.</p></div></section>
+  <section class="section section-ink"><div class="shell legal-layout">
+    <div class="prose"><h2>What to include</h2><ul>
+      <li>For a guide correction, include the page title and the sentence or step that needs review.</li>
+      <li>For a tool issue, include the browser and device type, plus the steps that led to it.</li>
+      <li>Please do not send passwords, security codes, private messages, or other personal account information.</li>
+    </ul></div>
+    {hasContact ? <p class="contact-placeholder">Email: <a class="inline-link" href={'mailto:' + contactEmail}>{contactEmail}</a></p> : <p class="contact-placeholder"><strong>Contact email not configured yet.</strong> Add a working public email address in <code>src/data/site.ts</code> before opening the site to general visitors or applying for AdSense.</p>}
+  </div></section>
+</SiteLayout>

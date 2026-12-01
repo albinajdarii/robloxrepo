@@ -1,0 +1,21 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { checklistGroups } from '../../../data/checklist';
+---
+<SiteLayout title="Experience Launch Checklist" description="A practical, editable checklist for reviewing clarity, gameplay, devices, safety and follow-up before sharing a game experience." active="tools">
+  <section class="page-hero"><div class="shell"><div class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Launch Checklist</span></div><span class="eyebrow">Tool / 02 · release planning</span><h1>Make the last review a little less last-minute.</h1><p class="lede">A checklist for the parts that are easy to miss when you know your own game too well. Keep the items that fit your release and export a copy for your team.</p></div></section>
+  <section class="section section-ink"><div class="shell">
+    <div class="checklist-progress"><div class="progress-copy"><strong id="check-progress-title">0 of 0 complete</strong><span id="check-progress-caption">Your progress is saved in this browser.</span></div><div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-fill" id="check-progress-fill"></span></div></div>
+    <div id="checklist-groups">
+      {checklistGroups.map((group) => <section class="check-group" aria-labelledby={'group-' + group.id}>
+        <h3 id={'group-' + group.id}>{group.title}</h3>
+        {group.items.map((item) => <label class="check-item"><input type="checkbox" data-check-id={item.id} /><span>{item.text}</span></label>)}
+      </section>)}
+    </div>
+    <div class="check-actions"><span class="privacy-note"><span aria-hidden="true">●</span><span>Saved locally in this browser. No Roblox account or personal details are requested.</span></span><div class="planner-actions"><button class="button-small" id="export-checklist" type="button">Export notes</button><button class="button-small" id="reset-checklist" type="button">Clear progress</button></div></div>
+    <div class="callout"><p>This is a creator’s review aid, not an official Roblox checklist or policy certification. Check the current <a class="inline-link" href="https://create.roblox.com/docs/production/publishing/publish-games-and-places" target="_blank" rel="noopener noreferrer">Roblox Creator Hub publishing guidance</a> for platform-specific instructions.</p></div>
+  </div></section>
+</SiteLayout>
+<script>
+  import '../../../scripts/launch-checklist.js';
+</script>

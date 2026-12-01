@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import ToolCard from '../../components/ToolCard.astro';
+
+const guides = (await getCollection('guides'))
+  .filter((guide) => ['Players', 'Safety', 'Families', 'Community'].includes(guide.data.category))
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+---
+<SiteLayout title="Roblox player guides and tools" description="Find a play style, plan a group session and read independent guides on Roblox experiences, account safety and family settings." active="players">
+  <section class="page-hero player-hero">
+    <div class="shell">
+      <div class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>For players</span></div>
+      <span class="eyebrow">Play / explore / stay in control</span>
+      <h1>Find a better fit for the way you play.</h1>
+      <p class="lede">Practical ideas for choosing what to play, making time with friends work, and understanding the information Roblox gives players and families.</p>
+      <div class="hero-actions page-actions">
+        <a class="button button-primary" href="/tools/experience-finder/">Find a play style <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href="/tools/session-studio/">Plan a group session</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="shell">
+      <div class="section-head">
+        <div><span class="eyebrow">Player tools</span><h2>Get from “what now?”<br />to a plan in minutes.</h2></div>
+        <p>These small tools suggest play styles and help groups share the choice. They do not read Roblox’s live catalog, rate specific games or require an account.</p>
+      </div>
+      <div class="tool-grid">
+        <ToolCard number="PLAY / 01" label="Choose a direction" title="Playstyle Finder" description="Match your mood, group size and available time to a few useful search directions." href="/tools/experience-finder/" tone="lavender" />
+        <ToolCard number="PLAY / 02" label="Make a run sheet" title="Squad Session Studio" description="Build a fair rotation with a start, two play blocks, a break and an easy finish." href="/tools/session-studio/" tone="lime" />
+        <ToolCard number="SAFETY / 01" label="Pause on suspicious offers" title="Offer Red-Flag Check" description="Review common scam signals without pasting a link or sharing account details." href="/tools/offer-check/" tone="coral" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ink">
+    <div class="shell">
+      <div class="section-head">
+        <div><span class="eyebrow">A few good starting points</span><h2>Read the page.<br />Then decide together.</h2></div>
+        <p>Roblox experiences change. These guides focus on how to make a choice and where to confirm platform details, instead of promising a permanently current “top games” list.</p>
+      </div>
+      <div class="guide-grid">
+        {guides.slice(0, 6).map((guide, index) => <GuideCard title={guide.data.title} description={guide.data.description} category={guide.data.category} readingTime={guide.data.readingTime} href={'/guides/' + guide.id + '/'} featured={index === 0} />)}
+      </div>
+      <div class="home-guide-link"><a class="text-link" href="/guides/">Browse all guides <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="shell player-safety-band">
+      <div><span class="eyebrow">For families</span><h2>Settings are easier to use when everyone knows what they do.</h2></div>
+      <div><p>Start with Roblox’s current content labels and parental controls. Talk through one real situation—a new experience, an unexpected chat, or a reward offer—and agree on what to do.</p><a class="button button-dark" href="/guides/set-up-roblox-parental-controls-together/">Read the family settings guide <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+</SiteLayout>
