@@ -42,7 +42,7 @@ The Cloudflare Worker name must match the `name` value in `wrangler.jsonc` (curr
 
 Public corrections go to this repository’s GitHub Issues through `/contact/`.
 
-Once your chosen domain serves the Cloudflare deployment, set `SITE_URL` to its full HTTPS origin in the production build environment, then rebuild. Astro uses that single value for canonical links, the sitemap, the RSS feed and robots.txt. Until then the configuration falls back to the original project URL.
+The production origin defaults to `https://creatorlab.quest`. Astro uses it for canonical links, the sitemap, the RSS feed and robots.txt. To change it for a different deployment, set `SITE_URL` to that site's HTTPS origin in the build environment and rebuild.
 
 ## AdSense preparation
 
