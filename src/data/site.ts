@@ -5,6 +5,8 @@ export const brand = {
   description: 'Independent player guides, practical Roblox tools, and clear notes for creators and families.'
 };
 
+export const contactEmail = 'albin@creatorlab.quest';
+
 export const guideCategories = [
   { name: 'All guides', value: 'all' },
   { name: 'Players', value: 'Players' },

@@ -1,4 +1,5 @@
 ---
+import { contactEmail } from '../../data/site';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
 <SiteLayout title="Contact and corrections" description="Contact CreatorQuest Lab to report an inaccurate guide, suggest a topic or ask about the browser tools.">
@@ -11,6 +12,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     </ul></div>
     <div class="prose">
       <h2>Send a correction</h2>
+      <p>Email <a class="inline-link" href={`mailto:${contactEmail}`}>{contactEmail}</a> with a correction, a question about a tool or a suggestion for a guide.</p>
       <p>Readers with a GitHub account can use the site's public issue tracker. Include the page link and the correction or the steps that reproduced the problem. Anyone can read what you post.</p>
       <p><a class="inline-link" href="https://github.com/albinajdarii/robloxrepo/issues/new">Report a site issue on GitHub</a></p>
       <p>For help with your Roblox account, go directly to <a href="https://www.roblox.com/support">Roblox Support</a>. Please keep account and personal details out of the public tracker.</p>
