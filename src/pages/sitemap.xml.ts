@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { brand } from '../data/site';
 
 export const prerender = true;
 
@@ -11,15 +10,15 @@ const fixedPaths = [
   '/about/', '/editorial/', '/contact/', '/privacy/', '/terms/'
 ];
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ site }) => {
   const guides = await getCollection('guides');
   const builtOn = new Date().toISOString().slice(0, 10);
   const fixedEntries = fixedPaths.map((path) => ({
-    url: new URL(path, brand.url).toString(),
+    url: new URL(path, site).toString(),
     lastmod: builtOn
   }));
   const guideEntries = guides.map((guide) => ({
-    url: new URL(`/guides/${guide.id}/`, brand.url).toString(),
+    url: new URL(`/guides/${guide.id}/`, site).toString(),
     lastmod: (guide.data.updatedAt ?? guide.data.publishedAt).toISOString().slice(0, 10)
   }));
   const entries = [...fixedEntries, ...guideEntries]

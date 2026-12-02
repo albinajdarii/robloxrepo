@@ -14,13 +14,13 @@ const xmlEntities: Record<string, string> = {
 
 const escapeXml = (value: string) => value.replace(/[<>&"']/g, (character) => xmlEntities[character] ?? character);
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ site }) => {
   const guides = (await getCollection('guides'))
     .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
     .slice(0, 20);
-  const feedLink = new URL('/guides/', brand.url).toString();
+  const feedLink = new URL('/guides/', site).toString();
   const items = guides.map((guide) => {
-    const link = new URL(`/guides/${guide.id}/`, brand.url).toString();
+    const link = new URL(`/guides/${guide.id}/`, site).toString();
     const date = (guide.data.updatedAt ?? guide.data.publishedAt).toUTCString();
     return `    <item><title>${escapeXml(guide.data.title)}</title><link>${link}</link><guid isPermaLink="true">${link}</guid><pubDate>${date}</pubDate><description>${escapeXml(guide.data.description)}</description></item>`;
   }).join('\n');

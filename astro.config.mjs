@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://creatorquest-lab.contentpheasant8.chatgpt.site',
+  site: process.env.SITE_URL || 'https://creatorquest-lab.contentpheasant8.chatgpt.site',
   output: 'static',
   trailingSlash: 'always',
   build: {

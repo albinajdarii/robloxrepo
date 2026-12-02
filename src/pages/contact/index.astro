@@ -1,7 +1,5 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { contactEmail } from '../../data/site';
-const hasContact = contactEmail !== 'CONTACT_EMAIL_TO_BE_ADDED';
 ---
 <SiteLayout title="Contact and corrections" description="Contact CreatorQuest Lab to report an inaccurate guide, suggest a topic or ask about the browser tools.">
   <section class="page-hero"><div class="shell"><div class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Contact</span></div><span class="eyebrow">Corrections / questions</span><h1>Help keep the notes useful.</h1><p class="lede">If a platform detail has changed or a tool is behaving oddly, a specific note helps us find the right part to review.</p></div></section>
@@ -11,6 +9,11 @@ const hasContact = contactEmail !== 'CONTACT_EMAIL_TO_BE_ADDED';
       <li>For a tool issue, include the browser and device type, plus the steps that led to it.</li>
       <li>Please do not send passwords, security codes, private messages, or other personal account information.</li>
     </ul></div>
-    {hasContact ? <p class="contact-placeholder">Email: <a class="inline-link" href={'mailto:' + contactEmail}>{contactEmail}</a></p> : <p class="contact-placeholder"><strong>Contact email not configured yet.</strong> Add a working public email address in <code>src/data/site.ts</code> before opening the site to general visitors or applying for AdSense.</p>}
+    <div class="prose">
+      <h2>Send a correction</h2>
+      <p>Readers with a GitHub account can use the site's public issue tracker. Include the page link and the correction or the steps that reproduced the problem. Anyone can read what you post.</p>
+      <p><a class="inline-link" href="https://github.com/albinajdarii/robloxrepo/issues/new">Report a site issue on GitHub</a></p>
+      <p>For help with your Roblox account, go directly to <a href="https://www.roblox.com/support">Roblox Support</a>. Please keep account and personal details out of the public tracker.</p>
+    </div>
   </div></section>
 </SiteLayout>

@@ -2,8 +2,9 @@
 title: "Run a playtest that gives you useful notes"
 description: "A simple session format for finding confusion, friction and missed cues without asking testers to design the game for you."
 publishedAt: 2026-11-28
+updatedAt: 2026-12-02
 category: Community
-readingTime: "6 min read"
+readingTime: "7 min read"
 featured: false
 sources: []
 ---
@@ -11,6 +12,20 @@ sources: []
 “Was it fun?” is an easy question to ask and a hard one to build from. A tester may say yes because they like you, or no because one confusing moment colored the whole session.
 
 A useful playtest gives you something more specific: where the player expected to go, what they tried, and what the game communicated back. You do not need a research lab. You need a small task, a quiet observer, and notes that separate what happened from what you think it means.
+
+## A field note from Paintbreak!
+
+In this museum escape, a player paints a canvas to make a crossing, then collects a stamp to advance. One player reported falling or dying again immediately after the first respawn. That report leaves an important detail open. Had the player already collected the stamp?
+
+In the place file, collecting the stamp advances the room and assigns the next safe spawn. On death, the server waits 1.5 seconds before it starts reloading the avatar. Once the avatar is ready, the game places it above the current room’s safe point and clears its movement. A fall before the stamp and a fall after it therefore test two different landing places.
+
+<img src="/images/paintbreak-respawn.svg" width="580" height="220" style="max-width: 100%; height: auto" alt="In the museum route, falling before the first stamp should return the player to room one. Falling after the stamp should return them to room two." />
+
+*Expected landings from the place file. The outcome of the reported run is still unverified.*
+
+To repeat the test, start a fresh museum run. In the first room, step off the crossing before taking the stamp. When the avatar reappears, release the controls. Record which room you see, what is immediately under the avatar’s feet and whether it stays there for three seconds. Then complete the crossing, collect the stamp and repeat from the next room.
+
+If both attempts return to room one, inspect the stamp transition. If the avatar returns to the expected room but drops straight through, inspect the landing surface and its collision settings. Those observations lead to different edits. A note such as “room two appeared, then the avatar fell without any input” gives the builder something they can check on the next run.
 
 ## Pick one question for the session
 

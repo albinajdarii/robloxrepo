@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { title, description, active = '', kind = 'website', noIndex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, brand.url).toString();
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 ---
 <!doctype html>
 <html lang="en">

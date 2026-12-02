@@ -2,11 +2,8 @@ export const brand = {
   name: 'CreatorQuest Lab',
   shortName: 'CQ',
   tagline: 'Play well. Build thoughtfully. Stay in control.',
-  description: 'Independent player guides, practical Roblox tools, and clear notes for creators and families.',
-  url: 'https://creatorquest-lab.contentpheasant8.chatgpt.site'
+  description: 'Independent player guides, practical Roblox tools, and clear notes for creators and families.'
 };
-
-export const contactEmail = 'CONTACT_EMAIL_TO_BE_ADDED';
 
 export const guideCategories = [
   { name: 'All guides', value: 'all' },

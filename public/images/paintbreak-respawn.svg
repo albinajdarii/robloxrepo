@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 220" width="580" height="220" role="img" aria-labelledby="title desc">
+  <title id="title">Which room should a player return to?</title>
+  <desc id="desc">Two expected outcomes in the Paintbreak museum. Falling before the first stamp returns the player to room one. Falling after the first stamp returns the player to room two.</desc>
+  <rect width="580" height="220" rx="14" fill="#10222a"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="24" y="40" fill="#fff" font-size="22" font-weight="700">The first museum stamp</text>
+    <text x="24" y="76" fill="#a5c9c8" font-size="15">WHEN THE PLAYER FALLS</text>
+    <text x="331" y="76" fill="#a5c9c8" font-size="15">EXPECTED LANDING</text>
+    <path d="M24 88H556 M24 148H556" fill="none" stroke="#406166"/>
+    <g fill="#f2f4ed" font-size="21">
+      <text x="24" y="125">Before taking the stamp</text>
+      <text x="24" y="187">After taking the stamp</text>
+    </g>
+    <g fill="none" stroke="#e9b663" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M280 118h25m-6-6 6 6-6 6 M280 180h25m-6-6 6 6-6 6"/>
+    </g>
+    <g fill="#f8d091" font-size="21" font-weight="600">
+      <text x="331" y="125">Room 1 safe point</text>
+      <text x="331" y="187">Room 2 safe point</text>
+    </g>
+  </g>
+</svg>

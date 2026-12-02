@@ -34,16 +34,15 @@ Use these settings in Cloudflare Workers Builds:
 - Deploy command: `npx wrangler deploy`
 - Preview command: `npx wrangler preview`
 
-The Cloudflare Worker name must match the `name` value in `wrangler.jsonc` (currently `adsensealb`). The deploy script in `package.json` also combines a build and deploy for local use:
+The Cloudflare Worker name must match the `name` value in `wrangler.jsonc` (currently `robloxrepo`). The deploy script in `package.json` also combines a build and deploy for local use:
 
     npm run deploy
 
 ## Before a public launch
 
-1. In `src/data/site.ts`, replace `CONTACT_EMAIL_TO_BE_ADDED` with a working public contact address. The Contact and Privacy pages clearly disclose that this has not been configured yet.
-2. Choose the final domain. Update the `site` value in `astro.config.mjs` and the `url` in `src/data/site.ts`. The canonical links, sitemap, RSS feed and robots file use these site settings.
+Public corrections go to this repository’s GitHub Issues through `/contact/`.
 
-Do not claim an email address that does not exist. Verify that the final domain points to the intended Cloudflare deployment before applying for advertising.
+Once your chosen domain serves the Cloudflare deployment, set `SITE_URL` to its full HTTPS origin in the production build environment, then rebuild. Astro uses that single value for canonical links, the sitemap, the RSS feed and robots.txt. Until then the configuration falls back to the original project URL.
 
 ## AdSense preparation
 
