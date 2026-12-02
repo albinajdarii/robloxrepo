@@ -17,6 +17,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    {(Astro.url.pathname === '/' || kind === 'article') && (
+      <script
+        is:inline
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5444067829777360"
+        crossorigin="anonymous"
+      ></script>
+    )}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#10161f" />
     <meta name="description" content={description} />

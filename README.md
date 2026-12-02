@@ -8,7 +8,7 @@ An independent Roblox community publication and browser-tool site for players, c
 - Typed content collection for guides, including source links and topic filters
 - Responsive pages with small browser-side tools; no account system or Roblox API integration
 - Generated sitemap, RSS feed and robots file, updated from the site data at build time
-- No ad, analytics, tracking-pixel or external-font scripts in this version
+- Google AdSense script in the shared layout for the homepage and individual guide articles
 
 ## Run locally
 
@@ -46,11 +46,11 @@ Once your chosen domain serves the Cloudflare deployment, set `SITE_URL` to its 
 
 ## AdSense preparation
 
-The site now includes player and creator guides, practical browser tools, clear navigation, About, Contact, Privacy, Terms and Editorial Standards pages, plus generated sitemap and RSS files. No advertising code is installed. No tool asks visitors to click ads or places ads beside controls.
+The site now includes player and creator guides, practical browser tools, clear navigation, About, Contact, Privacy, Terms and Editorial Standards pages, plus generated sitemap and RSS files. No tool asks visitors to click ads or places ads beside controls.
 
-No source package can guarantee AdSense approval. Google evaluates the live site and account. Review the current [AdSense Program policies](https://support.google.com/adsense/answer/48182) before applying. If advertising is added later, update the privacy notice and configure any required consent experience before loading ad scripts. Never reward or encourage ad clicks.
+No source package can guarantee AdSense approval. Google evaluates the live site and account. Review the current [AdSense Program policies](https://support.google.com/adsense/answer/48182) before applying. Review the privacy notice and configure the consent settings for the regions where you will serve ads. Never reward or encourage ad clicks.
 
-Roblox has a broad audience that includes minors. Before adding ads, review Google's current child-directed-content requirements for any pages covered by applicable children's privacy rules. For personalized ads served to visitors in the EEA, UK or Switzerland, Google requires a certified consent management platform integrated with the IAB TCF. Confirm the current requirements for the actual audience and ad setup; this source package contains no ad code or consent banner.
+Roblox has a broad audience that includes minors. Before adding ads, review Google's current child-directed-content requirements for any pages covered by applicable children's privacy rules. For personalized ads served to visitors in the EEA, UK or Switzerland, Google requires a certified consent management platform integrated with the IAB TCF. Configure the consent message in the publisher account for the intended audience and regions.
 
 ## Content and independence
 
