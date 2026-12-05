@@ -38,6 +38,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={brand.name} />
     <meta name="twitter:card" content="summary" />
+    {Astro.url.pathname === '/' && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: brand.name,
+        url: canonical
+      }).replace(/</g, '\\u003c')} />
+    )}
     <slot name="head" />
     <title>{title} | {brand.name}</title>
   </head>
