@@ -12,17 +12,16 @@ const fixedPaths = [
 
 export const GET: APIRoute = async ({ site }) => {
   const guides = await getCollection('guides');
-  const builtOn = new Date().toISOString().slice(0, 10);
   const fixedEntries = fixedPaths.map((path) => ({
     url: new URL(path, site).toString(),
-    lastmod: builtOn
+    lastmod: null
   }));
   const guideEntries = guides.map((guide) => ({
     url: new URL(`/guides/${guide.id}/`, site).toString(),
     lastmod: (guide.data.updatedAt ?? guide.data.publishedAt).toISOString().slice(0, 10)
   }));
   const entries = [...fixedEntries, ...guideEntries]
-    .map((entry) => `  <url><loc>${entry.url}</loc><lastmod>${entry.lastmod}</lastmod></url>`)
+    .map((entry) => `  <url><loc>${entry.url}</loc>${entry.lastmod ? `<lastmod>${entry.lastmod}</lastmod>` : ''}</url>`)
     .join('\n');
 
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>`, {
