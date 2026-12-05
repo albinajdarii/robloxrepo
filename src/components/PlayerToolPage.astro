@@ -1,0 +1,34 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+<SiteLayout title={title} description={description} active="tools">
+  <section class="page-hero"><div class="shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a></nav>
+    <h1>{title}</h1>
+    <p class="lede">{description}</p>
+  </div></section>
+  <section class="section section-ink"><div class="shell"><div class="player-workspace"><slot /></div></div></section>
+</SiteLayout>
+
+<style>
+  .player-workspace { max-width: 52rem; margin-inline: auto; color: #f5f6fc; }
+  .player-workspace :global(.panel) { background: #1a2030; border: 1px solid #465169; border-radius: 1rem; padding: clamp(1.1rem, 4vw, 2rem); margin-bottom: 1rem; }
+  .player-workspace :global(h2) { color: #fff; font-size: clamp(1.35rem, 3vw, 1.85rem); margin: 0 0 .65rem; }
+  .player-workspace :global(h3) { color: #fff; margin: 1rem 0 .4rem; }
+  .player-workspace :global(p), .player-workspace :global(li) { color: #e1e5ef; line-height: 1.6; }
+  .player-workspace :global(p + p) { margin-top: .75rem; }
+  .player-workspace :global(a) { color: #d2c8ff; text-decoration: underline; }
+  .player-workspace :global(details) { border-top: 1px solid #465169; margin-top: .8rem; }
+  .player-workspace :global(summary) { cursor: pointer; padding: .85rem 0; color: #fff; font-weight: 700; }
+  .player-workspace :global(label) { display: block; margin: .85rem 0; }
+  .player-workspace :global(input[type=checkbox]) { margin-right: .55rem; accent-color: #c6ef79; }
+  .player-workspace :global(select), .player-workspace :global(input[type=number]) { display: block; margin-top: .35rem; padding: .65rem; width: 100%; max-width: 32rem; background: #fff; color: #172030; border: 1px solid #aeb7c7; border-radius: .4rem; font: inherit; }
+  .player-workspace :global(:focus-visible) { outline: 3px solid #d2c8ff; outline-offset: 3px; }
+  .player-workspace :global(output) { display: block; margin-top: 1rem; font-weight: 700; color: #d5f5a0; }
+</style>

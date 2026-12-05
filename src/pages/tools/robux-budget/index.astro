@@ -1,0 +1,37 @@
+---
+import PlayerToolPage from '../../../components/PlayerToolPage.astro';
+---
+<PlayerToolPage title="Robux Spending Planner" description="Check whether a purchase fits your current Robux balance while keeping enough for something you are saving for.">
+<form class="panel" id="budget-tool"><h2>Can I buy this and keep my savings?</h2>
+    <p>Use the prices shown to you in Roblox. Enter whole Robux. For several items, add their prices first and enter the total. Your balance stays in this page.</p>
+    <label>Robux I have now<input required id="balance" type="number" min="0" max="999999999" step="1" inputmode="numeric" placeholder="250" /></label>
+    <label>Total purchase price<input required id="price" type="number" min="0" max="999999999" step="1" inputmode="numeric" placeholder="175" /></label>
+    <label>Robux to keep for later<input required id="reserve" type="number" min="0" max="999999999" step="1" inputmode="numeric" value="0" /></label>
+    <button class="button button-primary" type="submit">Check my budget</button>
+    <output id="budget-answer" aria-live="polite"></output>
+    <noscript><p>Subtract the price from your balance. If that result is below your savings target, the difference is what you would still need to save.</p></noscript>
+  </form>
+  <aside class="panel"><h2>A purchase can fit your balance and still miss your goal</h2><p>Imagine you have 250 Robux, a hat costs 175 and you want to keep 100 for a game pass. Buying the hat would leave 75. You could pay the displayed price, but your savings would be 25 short. A price of 150 would leave exactly the 100 you wanted to keep.</p>
+    <p>For a recurring purchase, enter just the next charge to check a single payment. Future charges and changes in your balance need a fresh calculation. Nothing here reads your wallet or buys an item.</p>
+    <p><a href="/guides/pause-before-buying-a-roblox-item/">Questions to ask before buying an item</a></p>
+  </aside>
+</PlayerToolPage>
+<script is:inline>
+  const budgetForm = document.getElementById('budget-tool');
+  const budgetAnswer = document.getElementById('budget-answer');
+  budgetForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const balance = document.getElementById('balance').valueAsNumber;
+    const price = document.getElementById('price').valueAsNumber;
+    const reserve = document.getElementById('reserve').valueAsNumber;
+    const remaining = balance - price;
+    if (remaining < 0) {
+      budgetAnswer.textContent = 'The price is ' + (-remaining) + ' Robux above your balance. To buy it and keep your savings, the gap is ' + (reserve - remaining) + ' Robux.';
+    } else if (remaining < reserve) {
+      budgetAnswer.textContent = 'You would have ' + remaining + ' Robux left. That leaves you ' + (reserve - remaining) + ' short of your savings target.';
+    } else {
+      budgetAnswer.textContent = 'You would have ' + remaining + ' Robux left, including your planned savings of ' + reserve + '. You would have ' + (remaining - reserve) + ' beyond that target.';
+    }
+  });
+  budgetForm.addEventListener('input', () => { budgetAnswer.textContent = ''; });
+</script>

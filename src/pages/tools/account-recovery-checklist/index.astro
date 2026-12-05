@@ -1,0 +1,42 @@
+---
+import PlayerToolPage from '../../../components/PlayerToolPage.astro';
+---
+<PlayerToolPage title="Roblox Account Recovery Checklist" description="Pick what happened after a suspicious link, login or download. Follow a checklist that fits the access you still have.">
+<div class="panel"><h2>What happened?</h2>
+    <p>Open each situation that applies. Tick off the steps as you go. This checklist works on this page only. It cannot see your Roblox sessions or reset a password.</p>
+    <details><summary>I opened a reward link and closed it</summary>
+      <h3>What happened after the page opened?</h3>
+      <label><input type="checkbox" />Close the tab. Open Roblox using the app or a bookmark you already trust.</label>
+      <label><input type="checkbox" />If you only viewed the page, opening it alone does not establish that someone accessed your account. If you also approved a login, entered a code or installed anything, use the matching checklist below.</label>
+      <label><input type="checkbox" />If the link came through Roblox, report the original message. You can do that without opening the link again.</label>
+    </details>
+    <details><summary>I entered a password or shared a sign-in code</summary>
+      <h3>Secure your login from a device you trust.</h3>
+      <label><input type="checkbox" />Open Roblox directly and change your password. If you used the same password for your email, secure that account with its own unique password too.</label>
+      <label><input type="checkbox" />In Settings → Security, inspect Where you’re logged in. Sign out other sessions, then set up 2-Step Verification. Never share a new verification or recovery code with the person who contacted you.</label>
+      <label><input type="checkbox" />If you can no longer sign in, use the recovery path below.</label>
+    </details>
+    <details><summary>I installed a file or browser extension</summary>
+      <h3>Switch devices before typing a new password.</h3>
+      <label><input type="checkbox" />Stop using the affected browser for sign-ins. If this is a shared or family device, tell its owner what you installed.</label>
+      <label><input type="checkbox" />Remove the suspect extension or download and run a trusted security scan. Ask a trusted adult or device administrator for help if you cannot remove it.</label>
+      <label><input type="checkbox" />From a clean device, change your Roblox password and sign out other sessions. Finish cleaning the original device before using it again.</label>
+    </details>
+    <details><summary>My account shows an unfamiliar session</summary>
+      <h3>Compare the device and time with your own activity.</h3>
+      <label><input type="checkbox" />Open Settings → Security → Where you’re logged in. A rough location or an unfamiliar city alone is not enough to identify the person using a session.</label>
+      <label><input type="checkbox" />Check whether the device and activity time fit your phone, a family computer or a previous login. Log out a session you cannot account for.</label>
+      <label><input type="checkbox" />If you suspect someone had your password, use the password checklist above too.</label>
+    </details>
+    <details><summary>I cannot sign in anymore</summary>
+      <h3>Start recovery through Roblox itself.</h3>
+      <label><input type="checkbox" />Open the Roblox login screen yourself. Try the password reset option using the email or phone already linked to the account.</label>
+      <label><input type="checkbox" />If that fails, open official Roblox Support. Use the original account email or billing email if available and explain when access changed.</label>
+      <label><input type="checkbox" />Keep private ownership details inside the official support process. A stranger offering to recover the account in chat does not need your codes.</label>
+    </details>
+  </div>
+  <aside class="panel"><h2>When two situations overlap</h2><p>Suppose a teammate sends a “voice chat unlocker.” You install the extension and then sign in. Start the password steps on a different, trusted device. Changing the password inside the same suspect browser could expose the replacement as well.</p>
+    <p>Still deciding whether an unopened offer looks suspicious? Use the <a href="/tools/offer-check/">Offer Red-Flag Check</a>.</p>
+    <h3>Official recovery help</h3><p><a href="https://en.help.roblox.com/hc/en-us/articles/203313390-My-account-was-hacked-What-do-I-do">Recovering a Roblox account</a> · <a href="https://en.help.roblox.com/hc/en-us/articles/14482664311060-Session-Management">Reviewing logged-in sessions</a> · <a href="https://www.roblox.com/support">Contact Roblox Support</a></p>
+  </aside>
+</PlayerToolPage>

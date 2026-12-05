@@ -6,6 +6,8 @@ export const prerender = true;
 const fixedPaths = [
   '/', '/players/', '/guides/', '/tools/',
   '/tools/experience-finder/', '/tools/session-studio/', '/tools/offer-check/',
+  '/tools/account-recovery-checklist/', '/tools/report-helper/',
+  '/tools/visibility-planner/', '/tools/robux-budget/',
   '/tools/obby-planner/', '/tools/launch-checklist/',
   '/about/', '/editorial/', '/contact/', '/privacy/', '/terms/'
 ];
