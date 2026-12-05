@@ -38,6 +38,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={brand.name} />
     <meta name="twitter:card" content="summary" />
+    <slot name="head" />
     <title>{title} | {brand.name}</title>
   </head>
   <body>
