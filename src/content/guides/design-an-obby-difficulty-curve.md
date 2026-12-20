@@ -1,6 +1,7 @@
 ---
-title: "Design an obby difficulty curve before you place the parts"
-description: "A practical way to plan challenge, checkpoints and visual rhythm so an obby feels deliberate instead of randomly harder."
+title: "How to Balance Roblox Obby Difficulty and Checkpoints"
+description: "Plan five stages, decide where players should restart and test whether a hard jump costs too much time. Includes a route you can edit in 3D."
+updatedAt: 2026-12-20
 publishedAt: 2026-11-28
 category: Design
 readingTime: "6 min read"
@@ -11,6 +12,12 @@ sources: []
 An obby can have well-made jumps and still feel tiring. The problem is often the order: a precision jump arrives before a player knows what the game considers a safe landing, or three obstacles ask for the same kind of attention in a row.
 
 Planning the sequence first gives every section a job. You do not need a spreadsheet full of difficulty scores. A short outline is enough to spot a sudden spike before you spend time decorating it.
+
+## Test the cost of a missed jump
+
+Suppose your first four stages take 1, 2, 2 and 3 minutes. A player who misses the last jump of stage four repeats five minutes if the flag is after stage two. Move the flag to the end of stage three and the same miss costs three minutes. But now a miss just before that new flag costs five minutes.
+
+Try both placements in the [3D obby planner](/tools/obby-planner/). Compare the longest replay with the jump where your testers actually struggle. Our [five checkpoint layouts](/guides/five-obby-curves/) show when a different pattern of misses reverses the recommendation.
 
 ## Give each section a purpose
 

@@ -1,10 +1,37 @@
 ---
+import { rankGames } from '../../../data/games.js';
+const sessions = [
+  {
+    label: 'Two friends on phones',
+    detail: '15 minutes · Teamwork',
+    group: 'duo',
+    time: 'short',
+    mood: 'team',
+    device: 'phone',
+  },
+  {
+    label: 'Solo builder on PC',
+    detail: 'An hour or more · Creative',
+    group: 'solo',
+    time: 'long',
+    mood: 'creative',
+    device: 'computer',
+  },
+  {
+    label: '3–5 on mixed devices',
+    detail: '15 minutes · Competition',
+    group: 'small',
+    time: 'short',
+    mood: 'compete',
+    device: 'mixed',
+  },
+];
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 ---
 
 <SiteLayout
-  title="Roblox Playstyle Finder"
-  description="Find Roblox games by group size, device, time and mood. This free finder uses no account or live catalog data."
+  title="Roblox Playstyle Quiz – Find Games That Fit You"
+  description="Take a four-question Roblox playstyle quiz. Get three game ideas based on your friends, device, mood and time, with a first challenge for each."
   active="tools"
 >
   <section class="page-hero">
@@ -14,13 +41,13 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
         <span aria-hidden="true">/</span>
         <a href="/tools/">Tools</a>
         <span aria-hidden="true">/</span>
-        <span>Playstyle Finder</span>
+        <span>Playstyle Quiz</span>
       </div>
       <span class="eyebrow">Player tool / 01</span>
-      <h1>What should we play?</h1>
+      <h1>Roblox Playstyle Quiz</h1>
       <p class="lede">
-        Tell us about the session you have in mind. Choose from ten games reviewed by listing. We filter for
-        group size, then score mood (5), time (3) and input preference (2). Ties are alphabetical.
+        What should you play? Pick your group size, time, mood and device. Get three matches from ten games,
+        each with a challenge to try. No login needed.
       </p>
     </div>
   </section>
@@ -107,12 +134,46 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
           </a>
         </section>
       </div>
+      <section class="quiz-examples" aria-labelledby="examples-title">
+        <span class="eyebrow">Try a sample session</span>
+        <h2 id="examples-title">Which Roblox game fits your play style?</h2>
+        <div class="samples">
+          {sessions.map((session) => {
+            const [first] = rankGames(session);
+            return (
+              <article>
+                <span>{session.label}</span>
+                <small>{session.detail}</small>
+                <h3>
+                  <a href={'/game-reviews/#game-' + first.id}>{first.name} ↗</a>
+                </h3>
+                <p>{first.trial}</p>
+                <button type="button" class="button-small" data-sample={JSON.stringify(session)} hidden>
+                  Try these answers →
+                </button>
+              </article>
+            );
+          })}
+        </div>
+        <p>
+          Prefer to browse? Compare{' '}
+          <a class="inline-link" href="/guides/roblox-play-styles/">
+            ten Roblox play styles
+          </a>{' '}
+          or pick a{' '}
+          <a class="inline-link" href="/guides/roblox-games-when-bored/">
+            15-minute challenge
+          </a>
+          .
+        </p>
+      </section>
       <div class="tool-intro-grid">
         <div class="tool-callout">
-          <h2>What the finder sees</h2>
+          <h2>How the quiz scores a match</h2>
           <p>
-            Only your four choices, processed in your browser. It does not send them to us, read your Roblox
-            account or query a live Roblox catalog.{' '}
+            We filter by group size, then add 5 points for mood, 3 for time and 2 for device preference. Ties
+            go in alphabetical order. Your answers stay in this tab. Check device support on Roblox before you
+            play.{' '}
             <a class="inline-link" href="/guides/finder-audit/">
               See our 288-case check →
             </a>
@@ -121,7 +182,11 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
         <div class="tool-callout">
           <h2>For a group</h2>
           <p>
-            Use the{' '}
+            Read{' '}
+            <a class="inline-link" href="/guides/choose-a-roblox-experience-for-your-group/">
+              what to play with friends
+            </a>{' '}
+            or use the{' '}
             <a class="inline-link" href="/tools/session-studio/">
               Squad Session Studio
             </a>{' '}

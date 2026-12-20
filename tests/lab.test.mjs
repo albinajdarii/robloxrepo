@@ -57,3 +57,23 @@ test('Five checkpoint patterns, one late miss on each stage', () => {
   console.log(totals);
   assert.deepEqual(totals, [26, 17, 16, 12, 9]);
 });
+import { replayCost } from '../src/scripts/replay.js';
+test('The obby calculator reproduces all five published checkpoint layouts', () => {
+  for (const [flags, expected] of [
+    [[], [1, 3, 5, 8, 9]],
+    [[2], [1, 3, 2, 5, 6]],
+    [[3], [1, 3, 5, 3, 4]],
+    [
+      [2, 4],
+      [1, 3, 2, 5, 1],
+    ],
+    [
+      [1, 2, 3, 4],
+      [1, 2, 2, 3, 1],
+    ],
+  ]) {
+    const route = [1, 2, 2, 3, 1].map((minutes, i) => ({ minutes, checkpoint: flags.includes(i + 1) }));
+    assert.deepEqual(replayCost(route), expected);
+  }
+  assert.deepEqual(replayCost([]), []);
+});

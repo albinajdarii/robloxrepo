@@ -3,8 +3,8 @@ import PlayerToolPage from '../../../components/PlayerToolPage.astro';
 ---
 
 <PlayerToolPage
-  title="Game Idea Generator"
-  description="Choose a setting and a team size. Get a design brief with a playable objective, a constraint, three stages and a first test."
+  title="Roblox Game Idea Generator"
+  description="Generate a Roblox game idea for one player, a pair or a team. Choose a setting and mechanic, then download a three-stage plan for Roblox Studio."
 >
   <div class="lab panel">
     <div class="duo">
@@ -55,7 +55,21 @@ import PlayerToolPage from '../../../components/PlayerToolPage.astro';
     <article id="brief" aria-live="polite"></article>
   </div>
   <aside class="panel">
-    <h2>Take it into Studio</h2>
+    <h2>Example game idea for two players</h2>
+    <p>
+      In the Tidal Library, two players have five minutes to rescue three pages before the water rises. One
+      player lays temporary tiles while the other carries a page. Swap jobs after each delivery.
+    </p>
+    <p>
+      Start with a two-tile gap. For the second crossing, make the path three tiles long but keep only two
+      tiles active. Mark the tile that will disappear with stripes. In the last room, turn the path around a
+      corner so both players have to check which tile is safe.
+    </p>
+    <h3>What to test in Roblox Studio</h3>
+    <p>
+      Can the carrier predict which tile disappears? Try it from both screens using the{' '}
+      <a href="/guides/two-client-test/">two-player test</a> before adding a countdown.
+    </p>
     <p>
       Use the first stage as a prototype. If players cannot describe what changes when they act, improve the
       cue before adding the second stage. Write the three jobs into the{' '}

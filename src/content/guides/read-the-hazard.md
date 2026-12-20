@@ -1,6 +1,6 @@
 ---
-title: "Super Bomb Survival and Natural Disaster Survival through a small screen"
-description: "A camera test for two survival games. Separate seeing the danger from having enough time to move."
+title: "Super Bomb Survival vs. Natural Disaster Survival on Mobile"
+description: "Try a phone camera test in two Roblox survival games. Compare how soon you see a hazard and whether you have room to move."
 publishedAt: "2026-12-20"
 category: "Reviews"
 readingTime: "3 min read"

@@ -1,7 +1,8 @@
 ---
-title: "A Luau gate that needs three different switches"
-description: "Build a small state model, predict what happens when a switch is pressed twice and check the reset behavior."
+title: "Roblox Luau Tutorial – A Three-Switch Gate"
+description: "Use a Luau table to track three switches, ignore duplicate presses and reset a gate. Predict the output, then check the worked example."
 publishedAt: "2026-12-20"
+image: "/images/lesson.png"
 category: "Development"
 readingTime: "2 min read"
 sources: [{"label": "Roblox Creator Hub — Coding fundamentals", "url": "https://create.roblox.com/docs/tutorials/fundamentals/coding-1/coding-fundamentals"}]
@@ -9,7 +10,7 @@ sources: [{"label": "Roblox Creator Hub — Coding fundamentals", "url": "https:
 
 A gate opens when three different switches have been activated. Counting every press creates a subtle problem. Someone who presses the first switch three times can open the gate alone. Keep track of which switches are active instead.
 
-![A Luau prediction exercise from the Studio Learning Lab](/images/lesson.png)
+<img alt="A Luau prediction exercise from the Studio Learning Lab" src="/images/lesson.png" width="832" height="499" decoding="async" />
 
 ## Start with the rule
 

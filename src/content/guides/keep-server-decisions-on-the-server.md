@@ -1,6 +1,7 @@
 ---
-title: "Keep important game decisions on the server"
-description: "A plain-language guide to the client-server boundary, remote requests and validation in Roblox experiences."
+title: "Roblox Studio Client and Server Roles Explained"
+description: "Trace a player request from a local action to a shared decision. Learn which game rules the Roblox server should check."
+updatedAt: 2026-12-20
 publishedAt: 2026-11-28
 category: Development
 readingTime: "7 min read"

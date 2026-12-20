@@ -1,6 +1,6 @@
 ---
-title: "What changed across 288 Playstyle Finder searches?"
-description: "Switching from phone to controller changed the first result in 38 of 72 paired cases. Here is how we calculated that figure and where the ranking falls short."
+title: "Roblox Playstyle Quiz Results for All 288 Combinations"
+description: "Download the results of every answer combination and see why changing the device changed the first game suggestion in 38 of 72 comparisons."
 publishedAt: "2026-12-20"
 category: "Experiments"
 readingTime: "3 min read"
@@ -26,6 +26,10 @@ We ran all four group sizes against three time budgets, six moods and four devic
 | All three titles stayed in order | 7 |
 
 For the example pair, the first suggestion was Teamwork Puzzles 2 on phone, Work at a Pizza Place on controller and Carry A Friend! on computer. Try changing just the last menu and compare what the opening challenge asks each person to do.
+
+## Check the data yourself
+
+[Download all 288 results as CSV](/worksheets/playstyle-results.csv). Each row contains four choices followed by three titles and their scores. Filter Group to “duo”, Duration to “short” and Mood to “team”. You should have four rows left, one per device. Compare the First column and then the scores. When the scores match, alphabetical order settles the tie.
 
 ## What the test uncovered
 

@@ -1,6 +1,6 @@
 ---
-title: "A cart can pass one budget and fail another"
-description: "Use wallet balance, monthly allowance and a savings target to find the largest purchase that respects all three."
+title: "How Many Robux Can I Spend and Still Save?"
+description: "Calculate how much you can spend with a wallet balance, a savings goal and a monthly cap. Try three example carts in the budget calculator."
 publishedAt: "2026-12-20"
 category: "Families"
 readingTime: "2 min read"

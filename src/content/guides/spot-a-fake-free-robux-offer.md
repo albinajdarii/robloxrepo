@@ -1,6 +1,7 @@
 ---
-title: How to spot a fake free Robux offer
-description: A clear response to “free Robux” promises, account requests and off-platform reward links.
+title: "Are Free Robux Generators Real? 5 Signs of a Scam"
+description: "Learn why free Robux generators are scams, spot five warning signs in a reward offer and choose the right next step if you already signed in."
+updatedAt: 2026-12-20
 publishedAt: 2026-11-28
 category: Safety
 readingTime: 5 min read
@@ -14,9 +15,9 @@ sources:
     url: https://en.help.roblox.com/hc/en-us/articles/203313200-Ways-to-Get-Robux
 ---
 
-“Free Robux” can be an effective hook because it asks for a fast decision. Pause before following a link, scanning a code or entering account information. Roblox Support says that offers of free Robux or subscription generators are scams; there is no legitimate generator that creates free Robux.
+**No. Free Robux generators are scams.** [Roblox Support warns against free currency offers](https://en.help.roblox.com/hc/en-us/articles/204262550-Free-Robux-or-Subscription-Generators). Close the offer. If you entered information, approved a login or downloaded a file, [choose the steps that match your situation](/guides/clicked-a-suspicious-roblox-link/).
 
-## Treat these as stop signs
+## Five signs of a fake Robux offer
 
 - A site, video or experience promises a Robux generator, multiplier or secret claim page.
 - Someone asks for your password, browser cookie, two-step verification code or backup code.
@@ -25,6 +26,12 @@ sources:
 - Someone asks you to trade items or Robux through a separate website or a promise they cannot complete through an official Roblox feature.
 
 One red flag is enough reason to stop. A polished logo, comments from strangers or a familiar username does not prove that an offer is genuine.
+
+## Why does the generator look like it worked?
+
+Imagine a page that shows your avatar, counts up to 500 and says the last step is a verification survey. All three things happened on the page making the promise. None demonstrates that your Roblox balance changed. Open Roblox independently if you need to see your balance. Skip the survey.
+
+If [a friend sent the link](/guides/when-a-friend-sends-a-strange-roblox-message/), check with them separately. When a message includes a code, use the [Quick Login decision guide](/guides/quick-login-decision/) to understand which device would get access.
 
 ## What to do instead
 

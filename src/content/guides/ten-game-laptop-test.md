@@ -1,6 +1,6 @@
 ---
-title: "A ten-game test plan for a low-end laptop"
-description: "Download a 30-trial worksheet and separate loading time, control delays and the point where a game becomes playable."
+title: "How to Test 10 Roblox Games on a Low-End Laptop"
+description: "Download a blank worksheet for 30 trials. Measure loading time and time to first action, then compare Roblox games on your own laptop."
 publishedAt: "2026-12-20"
 category: "Experiments"
 readingTime: "3 min read"

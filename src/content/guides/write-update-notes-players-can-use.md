@@ -1,6 +1,7 @@
 ---
-title: "Write update notes players can actually use"
-description: "Turn a list of internal changes into release notes that answer what changed, who it affects and what to try next."
+title: "How to Write Roblox Game Update Notes"
+description: "Turn a development log into release notes that tell players what changed, who it affects and what to try. Includes a reusable template."
+updatedAt: 2026-12-20
 publishedAt: 2026-11-28
 category: Community
 readingTime: "4 min read"

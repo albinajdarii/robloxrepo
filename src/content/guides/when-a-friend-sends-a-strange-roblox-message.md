@@ -1,6 +1,7 @@
 ---
-title: "When a Roblox friend sends a message that feels wrong"
-description: "A familiar name sends an unfamiliar request. Work through what to do with the message, the friendship and your account."
+title: "A Roblox Friend Sent a Suspicious Link. What Now?"
+description: "See how to check an unexpected message from a friend, what to do if you clicked, and how to warn others without spreading the link."
+updatedAt: 2026-12-20
 publishedAt: 2026-12-05
 category: Safety
 readingTime: "3 min read"
@@ -13,6 +14,17 @@ sources:
   - label: "Roblox Support on reviewing signed-in devices"
     url: "https://en.help.roblox.com/hc/en-us/articles/14482664311060-Session-Management"
 ---
+
+**Leave the link closed. If you can, ask your friend about it another way.** If you already clicked, [choose the steps for what happened next](/guides/clicked-a-suspicious-roblox-link/). If you entered a password or approved a sign-in, start with [account recovery](/tools/account-recovery-checklist/) from a trusted device.
+
+## Could my friend’s Roblox account be hacked?
+
+An unusual message is a reason to pause. It does not establish who sent it. Compare two requests from the same familiar name.
+
+| Message | What changes if you agree? |
+| --- | --- |
+| “Try the outfit in our usual game.” | You can open the game yourself. You decide whether to join. |
+| “Vote for the outfit. Use this link and sign in again.” | Someone else chooses the sign-in page. That puts your account at risk. |
 
 Imagine the friend who usually invites you to an obby sends something different today: “Vote for my outfit before the round ends.” The message asks you to sign in again on a page outside Roblox. You recognize the name and the outfit sounds like something your friend would make. You still have a choice about the link.
 

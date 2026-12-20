@@ -1,6 +1,7 @@
 ---
-title: "A publishing review before you share your experience"
-description: "A calm final pass for settings, first-run clarity, device checks, moderation and the details players will see."
+title: "Roblox Game Publishing Checklist for Your First Launch"
+description: "Check your game page, access settings, first minute of play and device support before inviting players. Includes a checklist with an exportable report."
+updatedAt: 2026-12-20
 publishedAt: 2026-11-28
 category: Publishing
 readingTime: "5 min read"

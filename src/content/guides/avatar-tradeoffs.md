@@ -1,7 +1,8 @@
 ---
-title: "How much does a new avatar outfit actually need to cost?"
-description: "Compare two fictional outfits under a 200 Robux limit, then change one owned item to see which plan wins."
+title: "Roblox Avatar Outfits on a 200 Robux Budget"
+description: "Compare two sample outfits under a 200 Robux limit. See how a piece you already own changes the total, then try your prices in the calculator."
 publishedAt: "2026-12-20"
+image: "/images/outfits.png"
 category: "Families"
 readingTime: "2 min read"
 sources: []
@@ -13,7 +14,7 @@ Start with a question about the look. Is the most important piece a jacket, a ha
 
 Here are the sample numbers in the [Avatar Budget Builder](/tools/avatar-budget/). They are invented for the exercise. Use actual displayed prices for your own plan.
 
-![Two sample outfits with a 200 Robux ceiling and checkboxes for owned pieces](/images/outfits.png)
+<img alt="Two sample outfits with a 200 Robux ceiling and checkboxes for owned pieces" src="/images/outfits.png" width="832" height="843" decoding="async" />
 
 Outfit A includes hair at 75, an accessory at 20, a top at 45 and a bottom at 50. That gives **190**. Outfit B has hair at 40, a top at 65, a bottom at 45 and a backpack at 90. That gives **240**. Under a 200 limit, only A fits.
 

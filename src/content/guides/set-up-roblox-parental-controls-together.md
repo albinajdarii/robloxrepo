@@ -1,6 +1,7 @@
 ---
-title: A practical first review of Roblox parental controls
-description: A calm way for families to review content, communication and spending settings together using Roblox’s current controls.
+title: "Roblox Parental Controls – A Family Setup Guide"
+description: "Review content, contact, spending and screen time together. Use a real example to check which settings your family wants to change."
+updatedAt: 2026-12-20
 publishedAt: 2026-11-28
 category: Families
 readingTime: 6 min read
@@ -31,6 +32,10 @@ Roblox’s current [Parental Controls overview](https://en.help.roblox.com/hc/en
 **Spending:** Look at the available spending controls and talk about how purchases are approved. Roblox documents monthly spending limits for linked parent accounts. Its current guide says those limits may not cover gift-card redemptions or some console purchases, so check the official instructions for the device and payment route in use. Agree on a rule the child can repeat back, such as asking before buying rather than responding to an in-game countdown.
 
 **Time:** Roblox documents screen-time controls in its [Managing Screen Time guide](https://en.help.roblox.com/hc/en-us/articles/30428328969492-Managing-Screen-Time). Choose a limit that fits the household routine, then explain what happens when it is reached.
+
+## Can friends see the game my child is playing?
+
+Check online presence and the current experience separately. Use the [Roblox visibility planner](/tools/visibility-planner/) to match the question to a control, then review which choices are available to the linked account. Ask a family member who is already connected to describe what they see after each change.
 
 ## Make the review concrete
 

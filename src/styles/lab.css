@@ -284,3 +284,140 @@
   background: #202d3a;
   color: var(--lime);
 }
+
+/* Answer samples and brief, contextual routes to related pages. */
+.page-hero h1,
+.hero h1,
+.guide-card h3,
+.prose h2 {
+  text-wrap: balance;
+}
+.breadcrumb {
+  flex-wrap: wrap;
+}
+.release-links {
+  padding-block: 1rem 4rem;
+}
+.quiz-examples {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+.quiz-examples h2 {
+  margin-block: 0.5rem 1.25rem;
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
+.samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+.samples article {
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--ink-2);
+}
+.samples small,
+.quiz-examples p {
+  color: var(--muted);
+}
+.samples span {
+  color: var(--blue);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.samples h3 {
+  font-size: 1.18rem;
+  line-height: 1.2;
+  margin: 1.2rem 0 0.5rem;
+}
+.samples a:hover {
+  color: var(--lime);
+}
+.samples p {
+  font-size: 0.91rem;
+}
+.samples button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.quiz-examples > p {
+  margin-block: 1.2rem 0;
+}
+.safety-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin: 0 0 2rem;
+}
+.safety-shortcuts a {
+  color: #393572;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.21rem;
+}
+.article-aside a {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.article-aside .aside-tool {
+  color: var(--lime);
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+.tool-callout p {
+  font-size: 0.91rem;
+}
+.tool-callout p + p {
+  margin-top: 0.65rem;
+}
+.guide-nav {
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--violet);
+  background: var(--ink-2);
+}
+.guide-nav summary {
+  color: var(--paper);
+  cursor: pointer;
+  font-weight: 700;
+}
+.guide-nav ol {
+  margin: 0.75rem 0 0;
+}
+.guide-nav li {
+  margin: 0.25rem 0;
+}
+.prose h2[id] {
+  scroll-margin-top: 1.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+.hero h1,
+.page-hero h1 {
+  letter-spacing: -0.045em;
+}
+@media (max-width: 520px) {
+  .hero-meta {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+  .samples button {
+    min-height: 44px;
+  }
+  .prose td,
+  .prose th {
+    padding: 0.5rem;
+    min-width: 7rem;
+  }
+  .prose th {
+    vertical-align: middle;
+  }
+}

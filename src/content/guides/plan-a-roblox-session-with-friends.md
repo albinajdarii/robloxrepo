@@ -1,6 +1,7 @@
 ---
-title: Plan a Roblox session so everyone gets a turn
-description: A simple rotation for choosing games, setting a stop time and making a group session work for different devices and moods.
+title: "How to Plan a Roblox Game Night With Friends"
+description: "Try a 30-minute schedule, give everyone a turn choosing a game and set a stopping point. Includes a free group voting tool and timer."
+updatedAt: 2026-12-20
 publishedAt: 2026-11-28
 category: Community
 readingTime: 4 min read
@@ -27,6 +28,8 @@ For a half-hour session, try this outline:
 5. **Four minutes:** vote on whether to stay, switch or stop.
 
 For a larger group, collect two or three suggestions and vote. For two or three players, rotate who chooses next. If the group cannot agree, use a neutral coin flip or pick one option for a short sample round.
+
+If the vote is tied, try [one pick for your group size](/guides/choose-a-roblox-experience-for-your-group/) and let the other side set the next round’s goal. If someone wants to keep the session quiet, check the [visibility settings](/tools/visibility-planner/) together before joining.
 
 ## Keep the exit easy
 

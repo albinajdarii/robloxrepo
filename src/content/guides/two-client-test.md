@@ -1,6 +1,6 @@
 ---
-title: "A two-player Studio test for a shared door"
-description: "Use two clients to distinguish a local animation from a shared decision and record the smallest repeatable failure."
+title: "How to Test a Multiplayer Door in Roblox Studio"
+description: "Use two Studio clients to check whether both players see a shared door open. Record when the players disagree and repeat the test."
 publishedAt: "2026-12-20"
 category: "Development"
 readingTime: "3 min read"

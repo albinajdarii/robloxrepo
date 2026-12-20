@@ -1,3 +1,4 @@
+import { replayCost } from './replay.js';
 import { routeEditor } from './route.js';
 const list = document.querySelector('#level-list');
 const rowTemplate = document.querySelector('#stage-template');
@@ -53,6 +54,21 @@ if (list && rowTemplate) {
 
   function updateSummary() {
     updateRoute(stages);
+    const costs = replayCost(stages);
+    const total = costs.reduce((sum, value) => sum + value, 0);
+    const longest = Math.max(0, ...costs);
+    const display = (n) => Number(n.toFixed(2));
+    document.querySelector('#retry-time').textContent = costs.length
+      ? display(total) +
+        ' min extra in total. Longest replay is ' +
+        display(longest) +
+        ' min at stage ' +
+        (costs.indexOf(longest) + 1) +
+        '.'
+      : 'Add a stage to calculate replay time.';
+    document.querySelector('#retry-breakdown').textContent = costs.length
+      ? 'Minutes per miss in stage order · ' + costs.map(display).join(' / ')
+      : '';
     document.querySelector('#add-stage').disabled = stages.length >= 60;
     const checkpoints = stages.filter((stage) => stage.checkpoint).length;
     const minutes = stages.reduce((total, stage) => total + stage.minutes, 0);

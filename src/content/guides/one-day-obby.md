@@ -1,6 +1,6 @@
 ---
-title: "Plan a one-day obby build around a single jump"
-description: "A six-hour production schedule with a testable first room, a cut list and a fallback if the checkpoint fails."
+title: "How to Plan Your First Roblox Obby in One Day"
+description: "Plan a six-hour Roblox Studio build around one jump. Map a first room, test a checkpoint and decide what to cut if a reset fails."
 publishedAt: "2026-12-20"
 category: "Design"
 readingTime: "3 min read"
@@ -8,6 +8,8 @@ sources: [{"label": "Roblox Creator Hub — Studio testing modes", "url": "https
 ---
 
 A useful first build can be small enough to describe in one sentence. Cross a moving gap when the bridge aligns, then repeat the move from a different angle. The player should see the landing before taking off. That sentence gives you a way to reject work that will not help the first test.
+
+Need a setting? Choose a pair and a short session in the [Roblox game idea generator](/tools/game-idea-generator/). Keep the first action and put the other two stages aside until the jump works.
 
 ## Set a six-hour limit
 

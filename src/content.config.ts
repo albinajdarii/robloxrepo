@@ -19,6 +19,7 @@ const guides = defineCollection({
       'Reviews',
       'Experiments',
     ]),
+    image: z.string().startsWith('/images/').optional(),
     readingTime: z.string(),
     featured: z.boolean().default(false),
     sources: z

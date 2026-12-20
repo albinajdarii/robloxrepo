@@ -4,8 +4,8 @@ import { games } from '../../../data/games.js';
 ---
 
 <PlayerToolPage
-  title="Game Comparison"
-  description="Choose two Roblox games. Compare their goals, then time the first meaningful action in each one."
+  title="Roblox Game Comparison Tool"
+  description="Compare two Roblox games side by side. See what you can try first, time each attempt and share the pair with friends."
 >
   <div class="lab">
     <div class="duo">
@@ -21,17 +21,19 @@ import { games } from '../../../data/games.js';
               ))}
             </select>
           </label>
-          <span class="eyebrow" data-style></span>
+          <span class="eyebrow" data-style>
+            {games[i].style}
+          </span>
           <h2>
-            <a data-link href="/game-reviews/" target="_blank" rel="noopener">
-              Open listing
+            <a data-link href={games[i].url} target="_blank" rel="noopener">
+              {games[i].name} ↗
             </a>
           </h2>
-          <p data-loop></p>
+          <p data-loop>{games[i].loop}</p>
           <h3>First challenge</h3>
-          <p data-trial></p>
+          <p data-trial>{games[i].trial}</p>
           <h3>Watch for</h3>
-          <p data-cost></p>
+          <p data-cost>{games[i].cost}</p>
           <label>
             Seconds to first useful action
             <input type="number" min="0" max="86400" step="1" placeholder="Enter or time it" />
@@ -64,6 +66,11 @@ import { games } from '../../../data/games.js';
         Start each clock when the player can move. Stop it on the first action that helps reach the goal. Use
         the same device and the same level of help both times. Timers use local elapsed time while this tab
         stays open. Changing a title clears its measurement.
+      </p>
+      <p>
+        Deciding as a group? Try the{' '}
+        <a href="/guides/choose-a-roblox-experience-for-your-group/">game picker for friends</a> or compare{' '}
+        <a href="/guides/two-player-puzzles/">two co-op puzzles</a>.
       </p>
       <a href="/guides/ten-game-laptop-test/">Use the ten-game testing worksheet →</a>
     </aside>

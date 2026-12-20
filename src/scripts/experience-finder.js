@@ -55,6 +55,16 @@ function makeCard(style, index) {
 }
 
 if (form && result && cards && summary) {
+  for (const button of document.querySelectorAll('[data-sample]')) {
+    const sample = JSON.parse(button.dataset.sample);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      for (const field of form.querySelectorAll('select')) field.value = sample[field.name];
+      form.requestSubmit();
+      result.setAttribute('tabindex', '-1');
+      result.focus({ preventScroll: true });
+    });
+  }
   form.addEventListener('change', () => {
     result.hidden = true;
   });
@@ -79,7 +89,10 @@ if (form && result && cards && summary) {
     summary.textContent = `A starting point for ${labels.group[answers.group]}, ${labels.time[answers.time]} and ${labels.mood[answers.mood]}. ${deviceNotes[answers.device]}`;
     cards.replaceChildren(...picks.map((style, index) => makeCard(style, index, answers)));
     result.hidden = false;
-    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    result.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'start',
+    });
   });
 
   resetButton?.addEventListener('click', () => {

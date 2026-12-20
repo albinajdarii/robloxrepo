@@ -14,7 +14,7 @@ const guides = (await getCollection('guides'))
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
 ---
 
-<SiteLayout title={section.title} description={section.description} active={section.slug}>
+<SiteLayout title={section.headline} description={section.description} active={section.slug}>
   <section class="page-hero">
     <div class="shell">
       <span class="eyebrow">CreatorLab / {section.title}</span>
@@ -41,7 +41,7 @@ const guides = (await getCollection('guides'))
         {games.map((g) => (
           <article class="panel">
             <span class="eyebrow">{g.style}</span>
-            <h3>
+            <h3 id={'game-' + g.id}>
               <a href={g.url}>{g.name} ↗</a>
             </h3>
             <p>{g.loop}</p>
@@ -51,7 +51,7 @@ const guides = (await getCollection('guides'))
             <p>
               <b>Watch for</b> {g.cost}
             </p>
-            <a href={'/tools/game-comparison/?a=' + g.id}>Compare this game →</a>
+            <a href={'/tools/game-comparison/?a=' + g.id}>Compare {g.name} →</a>
           </article>
         ))}
       </div>
@@ -65,11 +65,18 @@ const guides = (await getCollection('guides'))
       </div>
       <Catalog picks={section.picks} />
       <div class="section-head more-space">
-        <h2>Field notes</h2>
+        <h2>{section.title} guides</h2>
         <a class="text-link" href="/guides/">
           All guides →
         </a>
       </div>
+      {section.slug === 'safety' && (
+        <p class="safety-shortcuts">
+          <a href="/guides/when-a-friend-sends-a-strange-roblox-message/">A friend sent a link</a>
+          <a href="/guides/spot-a-fake-free-robux-offer/">Check a free Robux claim</a>
+          <a href="/guides/clicked-a-suspicious-roblox-link/">I already opened a link</a>
+        </p>
+      )}
       <div class="guide-grid">
         {guides.map((g) => (
           <GuideCard {...g.data} href={'/guides/' + g.id + '/'} />

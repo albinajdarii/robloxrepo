@@ -12,7 +12,65 @@ interface Props {
 }
 
 const { title, description, active = '', kind = 'website', noIndex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const path = Astro.url.pathname;
+const absolute = (url: string) => new URL(url, Astro.site).href;
+const canonical = absolute(path);
+const preview = absolute(path + 'share.png');
+const segments = path.split('/').filter(Boolean);
+const fullTitle = title.endsWith(brand.name) ? title : title + ' | ' + brand.name;
+const parents: Record<string, string> = { guides: 'Guides', tools: 'Tools' };
+const parent = segments.length > 1 && parents[segments[0]];
+const trail = [
+  { name: 'Home', item: absolute('/') },
+  ...(parent ? [{ name: parent, item: absolute('/' + segments[0] + '/') }] : []),
+  { name: title, item: canonical },
+];
+const publisher = {
+  '@type': 'Organization',
+  '@id': absolute('/#publisher'),
+  name: brand.name,
+  url: absolute('/'),
+};
+const siteId = absolute('/#website');
+const isCollection = [
+  '/guides/',
+  '/tools/',
+  '/players/',
+  '/game-reviews/',
+  '/academy/',
+  '/experiments/',
+  '/safety/',
+].includes(path);
+const graph =
+  path === '/'
+    ? [
+        publisher,
+        {
+          '@type': 'WebSite',
+          '@id': siteId,
+          name: brand.name,
+          url: canonical,
+          inLanguage: 'en',
+          publisher: { '@id': publisher['@id'] },
+        },
+      ]
+    : [
+        {
+          '@type': isCollection ? 'CollectionPage' : 'WebPage',
+          '@id': canonical + '#page',
+          url: canonical,
+          name: title,
+          description,
+          inLanguage: 'en',
+          isPartOf: { '@id': siteId },
+          breadcrumb: { '@id': canonical + '#breadcrumb' },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': canonical + '#breadcrumb',
+          itemListElement: trail.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
+        },
+      ];
 ---
 
 <!doctype html>
@@ -29,6 +87,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     )}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#10161f" />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {!noIndex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -39,21 +98,32 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <meta property="og:description" content={description} />
     {!noIndex && <meta property="og:url" content={canonical} />}
     <meta property="og:site_name" content={brand.name} />
-    <meta name="twitter:card" content="summary" />
-    {Astro.url.pathname === '/' && (
+    {!noIndex && (
+      <>
+        <meta name="robots" content="max-image-preview:large" />
+        <meta property="og:image" content={preview} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:alt" content={title + ' — CreatorLab'} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={preview} />
+        <meta name="twitter:image:alt" content={title + ' — CreatorLab'} />
+      </>
+    )}
+    {!noIndex && (
       <script
         type="application/ld+json"
         is:inline
-        set:html={JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: brand.name,
-          url: canonical,
-        }).replace(/</g, '\\u003c')}
+        set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
+          /</g,
+          '\\u003c',
+        )}
       />
     )}
     <slot name="head" />
-    <title>{title} | {brand.name}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">
@@ -129,7 +199,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
           <a href="/players/">Player hub</a>
           <a href="/guides/">All guides</a>
           <a href="/tools/">All tools</a>
-          <a href="/tools/experience-finder/">Playstyle Finder</a>
+          <a href="/tools/experience-finder/">Roblox playstyle quiz</a>
         </div>
         <div class="footer-column">
           <h2>About the site</h2>

@@ -1,7 +1,8 @@
 ---
-title: "Five obby checkpoint layouts on the same nine-minute route"
-description: "Moving one flag saves one minute in our equal-miss model. A different failure pattern reverses that choice. See the numbers and edit the route."
+title: "Where to Put Roblox Obby Checkpoints – 5 Layouts"
+description: "Compare retry time across five checkpoint layouts. Move a flag in the 3D planner to see which jump makes players repeat the most ground."
 publishedAt: "2026-12-20"
+image: "/images/route.png"
 category: "Experiments"
 readingTime: "3 min read"
 sources: []
@@ -9,7 +10,7 @@ sources: []
 
 We gave a five-stage route one checkpoint. Should it go after stage two or after stage three? One minute separates those choices in our first model. A concentration of misses on the third jump reverses the result.
 
-![The five-stage editor with gold flags after stages two and four](/images/route.png)
+<img alt="The five-stage editor with gold flags after stages two and four" src="/images/route.png" width="892" height="358" decoding="async" />
 
 ## The rule we tested
 
@@ -29,7 +30,7 @@ For example, a miss at the end of stage four costs five minutes with a flag afte
 
 Suppose the third stage causes three misses and each other stage still causes one. A flag after two now costs 17 + 2 × 2 = **21** extra minutes. A flag after three costs 16 + 2 × 5 = **26**. The first layout wins because it protects the approach to the hardest section.
 
-<video controls muted playsinline preload="none" poster="/images/route.png" aria-label="Editing the example course to move a flag and change a platform height" src="/images/route-demo.mp4"></video>
+<video width="892" height="622" controls muted playsinline preload="none" poster="/images/route.png" aria-label="Editing the example course to move a flag and change a platform height" src="/images/route-demo.mp4"></video>
 
 *Editor demonstration, 10 seconds, silent.* Select stage two and toggle the flag off. Select stage three, add a flag and raise the platform. Rotate the view to inspect the new route. Use a fresh browser profile if you want to preserve an existing draft.
 

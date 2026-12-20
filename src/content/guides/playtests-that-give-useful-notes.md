@@ -1,6 +1,6 @@
 ---
-title: "Run a playtest that gives you useful notes"
-description: "A simple session format for finding confusion, friction and missed cues without asking testers to design the game for you."
+title: "How to Playtest a Roblox Game and Record Useful Feedback"
+description: "Use a sample museum route and a downloadable worksheet to find where players get stuck and write a test you can repeat."
 publishedAt: 2026-11-28
 updatedAt: 2026-12-20
 category: Community

@@ -1,7 +1,8 @@
 ---
-title: "Fifteen Roblox message drills to practice with a friend"
-description: "Use fictional situations to spot a risky request even when the sender seems familiar. Two examples are ordinary invitations."
+title: "Roblox Safety Quiz Answer Key – 15 Message Examples"
+description: "Practice spotting risky Roblox messages with a friend. Read 15 fictional scenarios, compare your answers and see why two invitations are ordinary."
 publishedAt: "2026-12-20"
+image: "/images/scenario.png"
 category: "Safety"
 readingTime: "5 min read"
 sources: [{"label": "Roblox Support — Keep your account safe", "url": "https://en.help.roblox.com/hc/en-us/articles/203313380-Keep-Your-Account-Safe"}, {"label": "Roblox Support — Quick Login", "url": "https://en.help.roblox.com/hc/en-us/articles/360056582012-Quick-Login"}, {"label": "Roblox Support — Recover an account", "url": "https://en.help.roblox.com/hc/en-us/articles/203313390-My-account-was-hacked-What-do-I-do"}, {"label": "Roblox Support — Report rule violations", "url": "https://en.help.roblox.com/hc/en-us/articles/203312410-How-to-Report-Rule-Violations"}, {"label": "Roblox Support — Free currency offers", "url": "https://en.help.roblox.com/hc/en-us/articles/204262550-Free-Robux-or-Subscription-Generators"}]
@@ -11,7 +12,7 @@ Have one person read the situation and the other name the action being requested
 
 Try the [interactive quiz](/tools/scam-simulator/) before reading the answer key. It keeps the score in the page. The examples here are fictional and contain no live offers.
 
-![A sample quiz screen about an outfit vote](/images/scenario.png)
+<img alt="A sample quiz screen about an outfit vote" src="/images/scenario.png" width="832" height="423" decoding="async" />
 
 ## Answer key for families
 

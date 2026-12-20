@@ -67,3 +67,5 @@ Game profiles in src/data/games.js are editorial suggestions based on linked gam
 Run npm test for the ranking, budget, lesson and checkpoint checks, then npm run build. Review /updates/, /tools/, /sitemap.xml and /rss.xml on the published domain. Inspect changed URLs in Search Console and review impressions, queries and clicks over time. Submit a new review separately from the AdSense Sites screen when ready.
 
 After building, run `python3 tests/check_build.py` to check links, sitemap coverage, feed targets, page headings, AdSense scope and publisher ID consistency.
+
+Run `python3 tests/check_seo.py` after building to check canonical URLs, structured data, guide recommendations, fragment targets, social previews and the quiz worksheet. Each published guide has a pair of suggested articles and a tool in `src/data/readingPaths.ts`. Record the date of a substantive change in the guide frontmatter or the fixed-page date map in `src/pages/sitemap.xml.ts`. The build creates each share image from the page title with Sharp. Browser visitors load no extra scripts for previews.

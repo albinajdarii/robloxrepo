@@ -1,6 +1,6 @@
 ---
-title: Choose a Roblox experience that fits your group
-description: A practical way to pick what to play using group size, time, energy and device comfort instead of chasing a generic “best game” list.
+title: "What Roblox Game Should I Play With Friends?"
+description: "Compare picks for two friends, a small group or six or more players. Match your time and devices to a game, then agree on a stopping point."
 updatedAt: 2026-12-20
 publishedAt: 2026-11-28
 category: Players
@@ -13,7 +13,17 @@ sources:
     url: https://en.help.roblox.com/hc/en-us/articles/8862768451604-Content-Maturity-Ratings
 ---
 
-The best pick for tonight is rarely the same for every group. A solo player with twenty minutes, a pair looking for a puzzle, and six friends joining after school need different kinds of sessions. Start with the people and the time you have. Then search for an experience style.
+For two friends who like puzzles, try **Teamwork Puzzles 2**. For a small group that wants to build, try **Build A Boat For Treasure**. For a group that prefers switching tasks, try **Epic Minigames**.
+
+## Three groups and a first move for each
+
+| Who’s playing | First thing to try | When to switch |
+| --- | --- | --- |
+| Two friends on phones with 15 minutes | In [Teamwork Puzzles 2](/guides/two-player-puzzles/), trade places at the first gate. | A partner spends most of the round waiting for a control prompt. |
+| Three to five friends with half an hour | Make one simple hull in [Build A Boat For Treasure](/guides/park-or-boat/). Give a different person the next design choice. | Someone has no job during the build. |
+| Six or more friends on different devices | Try two rounds of [Epic Minigames](/guides/tower-or-minigames/) and see if everyone learns the rules in time. | The objective changes before the group can follow it. |
+
+These are suggestions from our [game listing comparisons](/game-reviews/). Check the current player limit, free spaces, device support and content label on Roblox before getting everyone together. If the group cannot join the same server, change games before starting the timer.
 
 ## Make four decisions before searching
 
@@ -21,7 +31,7 @@ The best pick for tonight is rarely the same for every group. A solo player with
 
 **Set the time limit.** If you have fifteen minutes, choose something with a clear first round or a natural stopping point. For a longer session, story, collection or building play may have room to develop. Avoid starting a long progression session when someone has to leave in ten minutes.
 
-**Agree on the mood.** Ask one plain question: “Do we want to compete, cooperate, explore or relax?” If answers differ, rotate the choice rather than arguing for one perfect title. The Playstyle Finder can suggest titles from our [game reviews](/game-reviews/) and give you search phrases.
+**Agree on the mood.** Ask one plain question: “Do we want to compete, cooperate, explore or relax?” If answers differ, rotate the choice rather than arguing for one perfect title. The [Roblox playstyle quiz](/tools/experience-finder/) gives three games and a challenge for each. If nobody has a preference, pick a [short timed activity](/guides/roblox-games-when-bored/).
 
 **Check how everyone will play.** A friend on a phone may have a different screen size and input method from someone on a computer. Read the experience description, look at its controls, and let each player say if the setup feels comfortable.
 

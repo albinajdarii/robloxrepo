@@ -1,6 +1,7 @@
 ---
-title: "Pause before you follow an account-security message"
-description: "A practical way to check a Roblox reward, verification or recovery message without handing over your login details."
+title: "Is That Roblox Account Security Message Real?"
+description: "Check a verification request, account warning or prize message in Roblox. Learn which details to keep private and where to look for official notices."
+updatedAt: 2026-12-20
 publishedAt: 2026-11-28
 category: Community
 readingTime: "4 min read"
@@ -25,6 +26,8 @@ Do not use a shortened or disguised link to check a claim. Do not copy a link in
 An experience, quiz, or reward page should not need your Roblox password, cookie, or verification code. Roblox's support page says to enter login information only through the official Roblox site or official app sign-in screen.
 
 If someone says they need your cookie or one-time code to “verify” an item, stop. A verification code is a way to prove account access; sharing it can let another person take over the account.
+
+For a code sent by someone else, check [which device a Quick Login request authorizes](/guides/quick-login-decision/). For a reward, look for the [five warning signs of a fake Robux offer](/guides/spot-a-fake-free-robux-offer/).
 
 ## Treat free-item promises carefully
 

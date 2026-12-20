@@ -1,11 +1,20 @@
 ---
 import PlayerToolPage from '../../../components/PlayerToolPage.astro';
 ---
-<PlayerToolPage title="Roblox Report Helper" description="Choose where an incident happened and what you saw. Get a reporting route and a short outline you can use inside Roblox.">
-<form class="panel" id="report-helper">
+
+<PlayerToolPage
+  title="How to Report Someone on Roblox"
+  description="Choose where an incident happened to get reporting steps and an example of what to include. You send the report yourself in Roblox."
+>
+  <form class="panel" id="report-helper">
     <h2>Find the right place to report</h2>
-    <p>Keep names, screenshots and message text out of this tool. Two menu choices are enough. If someone threatens you or asks to meet, leave the conversation and tell a trusted adult now. You can attend to a report later.</p>
-    <label>Where did it happen?
+    <p>
+      Keep names, screenshots and message text out of this tool. Two menu choices are enough. If someone
+      threatens you or asks to meet, leave the conversation and tell a trusted adult now. You can attend to a
+      report later.
+    </p>
+    <label>
+      Where did it happen?
       <select id="report-place" required>
         <option value="">Choose a location</option>
         <option value="experience">In an experience or its chat</option>
@@ -13,7 +22,8 @@ import PlayerToolPage from '../../../components/PlayerToolPage.astro';
         <option value="item">On an item or other content page</option>
       </select>
     </label>
-    <label>What did you notice?
+    <label>
+      What did you notice?
       <select id="report-event" required>
         <option value="">Choose what happened</option>
         <option value="pressure">Pressure to share personal details or move to another app</option>
@@ -22,29 +32,68 @@ import PlayerToolPage from '../../../components/PlayerToolPage.astro';
         <option value="other">Something else that may break a rule</option>
       </select>
     </label>
-    <button class="button button-primary" type="submit">Show my reporting steps</button>
+    <button class="button button-primary" type="submit">
+      Show my reporting steps
+    </button>
     <output id="report-answer" aria-live="polite"></output>
-    <noscript><p>Use the Roblox reporting instructions linked below. Select the specific message, experience or item involved. Describe what you saw and leave out private information.</p></noscript>
+    <noscript>
+      <p>
+        Use the Roblox reporting instructions linked below. Select the specific message, experience or item
+        involved. Describe what you saw and leave out private information.
+      </p>
+    </noscript>
   </form>
-  <section class="panel"><h2>What makes a useful report?</h2>
-    <p>Imagine that after a round, a player says your prize is waiting on a different sign-in page. “They are a scammer” leaves the reviewer guessing. “After the round, the player posted a link in the experience chat and asked me to sign in to claim a prize” describes something the reviewer can look for. Use only details you actually saw.</p>
-    <p>Reporting sends information to Roblox. Blocking is a separate choice for limiting contact. This tool sends neither action. If you already entered a password, the <a href="/tools/account-recovery-checklist/">account recovery checklist</a> can help with the login too.</p>
-    <h3>Roblox instructions</h3><p><a href="https://en.help.roblox.com/hc/en-us/articles/203312410-How-to-Report-Rule-Violations">Report a specific incident</a> · <a href="https://en.help.roblox.com/hc/en-us/articles/203314270-How-to-block-another-user">Block a player</a></p>
+  <section class="panel">
+    <h2>What makes a useful report?</h2>
+    <p>
+      Imagine that after a round, a player says your prize is waiting on a different sign-in page. “They are a
+      scammer” leaves the reviewer guessing. “After the round, the player posted a link in the experience chat
+      and asked me to sign in to claim a prize” describes something the reviewer can look for. Use only
+      details you actually saw.
+    </p>
+    <p>
+      Reporting sends information to Roblox. Blocking is a separate choice for limiting contact. This tool
+      sends neither action. If you already entered a password, the{' '}
+      <a href="/tools/account-recovery-checklist/">account recovery checklist</a> can help with the login too.
+    </p>
+    <p>
+      Read <a href="/guides/report-or-block-someone-on-roblox/">when to report or block a player</a> or see an
+      example of{' '}
+      <a href="/guides/when-a-friend-sends-a-strange-roblox-message/">
+        reporting a suspicious message from a friend
+      </a>
+      .
+    </p>
+    <h3>Roblox instructions</h3>
+    <p>
+      <a href="https://en.help.roblox.com/hc/en-us/articles/203312410-How-to-Report-Rule-Violations">
+        Report a specific incident
+      </a>{' '}
+      ·{' '}
+      <a href="https://en.help.roblox.com/hc/en-us/articles/203314270-How-to-block-another-user">
+        Block a player
+      </a>
+    </p>
   </section>
 </PlayerToolPage>
 <script is:inline>
   const reportForm = document.getElementById('report-helper');
   const reportAnswer = document.getElementById('report-answer');
   const reportRoutes = {
-    experience: 'Use the in-experience Report menu. Select the player for chat behavior, or the experience itself if its content is the problem.',
-    message: 'Use the report control for the conversation or specific message where available. A report on the profile alone can leave moderators without the original context.',
-    item: 'Open the Roblox page for the item or content and use its report control. Include which part of the listing you saw.'
+    experience:
+      'Use the in-experience Report menu. Select the player for chat behavior, or the experience itself if its content is the problem.',
+    message:
+      'Use the report control for the conversation or specific message where available. A report on the profile alone can leave moderators without the original context.',
+    item: 'Open the Roblox page for the item or content and use its report control. Include which part of the listing you saw.',
   };
   const reportPrompts = {
-    pressure: 'Describe what the person asked you to share or where they wanted you to go. Leave out your actual contact details.',
-    abuse: 'Describe the words or behavior and where they appeared. You can leave or block the player without waiting for another incident.',
+    pressure:
+      'Describe what the person asked you to share or where they wanted you to go. Leave out your actual contact details.',
+    abuse:
+      'Describe the words or behavior and where they appeared. You can leave or block the player without waiting for another incident.',
     reward: 'Describe the promised reward and what you were asked to do to claim it. Leave the link closed.',
-    other: 'Name the action you saw and where it appeared. If you are unsure about the intent, describe the action in your own words.'
+    other:
+      'Name the action you saw and where it appeared. If you are unsure about the intent, describe the action in your own words.',
   };
   reportForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -52,5 +101,7 @@ import PlayerToolPage from '../../../components/PlayerToolPage.astro';
     const prompt = reportPrompts[document.getElementById('report-event').value];
     reportAnswer.textContent = route && prompt ? route + ' ' + prompt : '';
   });
-  reportForm.addEventListener('change', () => { reportAnswer.textContent = ''; });
+  reportForm.addEventListener('change', () => {
+    reportAnswer.textContent = '';
+  });
 </script>

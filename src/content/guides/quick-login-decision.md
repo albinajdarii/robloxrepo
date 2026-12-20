@@ -1,6 +1,6 @@
 ---
-title: "Who started the Roblox Quick Login request?"
-description: "A device-by-device check for telling your own sign-in apart from a code that arrived in a conversation."
+title: "Roblox Quick Login Codes – Which Requests to Decline"
+description: "Follow a sign-in across two devices and learn what to do if someone sends you an unexpected Roblox Quick Login code."
 publishedAt: "2026-12-20"
 category: "Safety"
 readingTime: "2 min read"
