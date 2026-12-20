@@ -1,3 +1,4 @@
+import { routeEditor } from './route.js';
 const list = document.querySelector('#level-list');
 const rowTemplate = document.querySelector('#stage-template');
 
@@ -5,14 +6,21 @@ if (list && rowTemplate) {
   const storageKey = 'creatorquest-lab:obby-plan:v1';
   const status = document.querySelector('#planner-status');
   const initialStages = [...list.querySelectorAll('[data-level-row]')].map(readRow);
-  let stages = loadStages() || initialStages;
+  let stages = loadStages() || initialStages.map((s) => ({ ...s }));
 
+  const updateRoute = routeEditor(() => {
+    render();
+    save();
+  });
+  function offset(n) {
+    return Number.isInteger(n) ? Math.max(-4, Math.min(4, n)) : 0;
+  }
   function readRow(row) {
     return {
       purpose: row.querySelector('[data-field="purpose"]').value,
       pressure: row.querySelector('[data-field="pressure"]').value,
       minutes: Number(row.querySelector('[data-field="minutes"]').value) || 0,
-      checkpoint: row.querySelector('[data-field="checkpoint"]').checked
+      checkpoint: row.querySelector('[data-field="checkpoint"]').checked,
     };
   }
 
@@ -24,7 +32,9 @@ if (list && rowTemplate) {
         purpose: typeof item.purpose === 'string' ? item.purpose.slice(0, 80) : '',
         pressure: ['Gentle', 'Steady', 'Focused'].includes(item.pressure) ? item.pressure : 'Steady',
         minutes: Math.max(0, Math.min(99, Number(item.minutes) || 0)),
-        checkpoint: Boolean(item.checkpoint)
+        checkpoint: Boolean(item.checkpoint),
+        lane: offset(item.lane),
+        lift: offset(item.lift),
       }));
     } catch {
       return null;
@@ -42,6 +52,8 @@ if (list && rowTemplate) {
   }
 
   function updateSummary() {
+    updateRoute(stages);
+    document.querySelector('#add-stage').disabled = stages.length >= 60;
     const checkpoints = stages.filter((stage) => stage.checkpoint).length;
     const minutes = stages.reduce((total, stage) => total + stage.minutes, 0);
     document.querySelector('#summary-stages').textContent = String(stages.length);
@@ -61,7 +73,9 @@ if (list && rowTemplate) {
       row.querySelector('[data-action="up"]').disabled = index === 0;
       row.querySelector('[data-action="down"]').disabled = index === stages.length - 1;
       row.querySelector('[data-action="up"]').setAttribute('aria-label', 'Move stage ' + (index + 1) + ' up');
-      row.querySelector('[data-action="down"]').setAttribute('aria-label', 'Move stage ' + (index + 1) + ' down');
+      row
+        .querySelector('[data-action="down"]')
+        .setAttribute('aria-label', 'Move stage ' + (index + 1) + ' down');
       row.querySelector('[data-action="remove"]').setAttribute('aria-label', 'Remove stage ' + (index + 1));
       list.append(row);
     });
@@ -81,6 +95,7 @@ if (list && rowTemplate) {
   }
 
   function csvCell(value) {
+    if (typeof value === 'string' && /^\s*[=+@-]/.test(value)) value = "'" + value;
     return '"' + String(value).replaceAll('"', '""') + '"';
   }
 
@@ -90,9 +105,13 @@ if (list && rowTemplate) {
     const index = [...list.children].indexOf(row);
     const field = event.target.dataset.field;
     if (index < 0 || !field) return;
-    if (field === 'minutes') stages[index][field] = Math.max(0, Math.min(99, Number(event.target.value) || 0));
+    if (field === 'minutes')
+      stages[index][field] = Math.max(0, Math.min(99, Number(event.target.value) || 0));
     else if (field === 'checkpoint') stages[index][field] = event.target.checked;
-    else if (field === 'pressure') stages[index][field] = ['Gentle', 'Steady', 'Focused'].includes(event.target.value) ? event.target.value : 'Steady';
+    else if (field === 'pressure')
+      stages[index][field] = ['Gentle', 'Steady', 'Focused'].includes(event.target.value)
+        ? event.target.value
+        : 'Steady';
     else stages[index][field] = event.target.value.slice(0, 80);
     save();
   });
@@ -105,7 +124,8 @@ if (list && rowTemplate) {
     const action = button.dataset.action;
     if (action === 'remove' && index >= 0) stages.splice(index, 1);
     if (action === 'up' && index > 0) [stages[index - 1], stages[index]] = [stages[index], stages[index - 1]];
-    if (action === 'down' && index >= 0 && index < stages.length - 1) [stages[index + 1], stages[index]] = [stages[index], stages[index + 1]];
+    if (action === 'down' && index >= 0 && index < stages.length - 1)
+      [stages[index + 1], stages[index]] = [stages[index], stages[index + 1]];
     render();
     save();
   });
@@ -118,20 +138,40 @@ if (list && rowTemplate) {
   });
 
   document.querySelector('#reset-plan')?.addEventListener('click', () => {
-    localStorage.removeItem(storageKey);
+    try {
+      localStorage.removeItem(storageKey);
+    } catch {}
     stages = initialStages.map((stage) => ({ ...stage }));
     render();
     if (status) status.textContent = 'Example draft restored';
   });
 
   document.querySelector('#export-json')?.addEventListener('click', () => {
-    download('creatorquest-obby-plan.json', JSON.stringify({ exportedAt: new Date().toISOString(), stages }, null, 2), 'application/json');
+    download(
+      'creatorlab-obby-plan.json',
+      JSON.stringify({ exportedAt: new Date().toISOString(), stages }, null, 2),
+      'application/json',
+    );
   });
 
   document.querySelector('#export-csv')?.addEventListener('click', () => {
-    const rows = [['Stage', 'Purpose', 'Challenge', 'Estimated minutes', 'Checkpoint']];
-    stages.forEach((stage, index) => rows.push([index + 1, stage.purpose, stage.pressure, stage.minutes, stage.checkpoint ? 'Yes' : 'No']));
-    download('creatorquest-obby-plan.csv', rows.map((row) => row.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+    const rows = [['Stage', 'Purpose', 'Challenge', 'Estimated minutes', 'Checkpoint', 'Lane', 'Lift']];
+    stages.forEach((stage, index) =>
+      rows.push([
+        index + 1,
+        stage.purpose,
+        stage.pressure,
+        stage.minutes,
+        stage.checkpoint ? 'Yes' : 'No',
+        stage.lane,
+        stage.lift,
+      ]),
+    );
+    download(
+      'creatorlab-obby-plan.csv',
+      rows.map((row) => row.map(csvCell).join(',')).join('\r\n'),
+      'text/csv;charset=utf-8',
+    );
   });
 
   render();

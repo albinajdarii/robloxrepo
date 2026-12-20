@@ -8,14 +8,28 @@ const guides = defineCollection({
     description: z.string(),
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
-    category: z.enum(['Players', 'Safety', 'Families', 'Design', 'Development', 'Publishing', 'Community']),
+    category: z.enum([
+      'Players',
+      'Safety',
+      'Families',
+      'Design',
+      'Development',
+      'Publishing',
+      'Community',
+      'Reviews',
+      'Experiments',
+    ]),
     readingTime: z.string(),
     featured: z.boolean().default(false),
-    sources: z.array(z.object({
-      label: z.string(),
-      url: z.string()
-    })).default([])
-  })
+    sources: z
+      .array(
+        z.object({
+          label: z.string(),
+          url: z.string(),
+        }),
+      )
+      .default([]),
+  }),
 });
 
 export const collections = { guides };

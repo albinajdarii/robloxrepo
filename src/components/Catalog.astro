@@ -1,0 +1,22 @@
+---
+import ToolCard from './ToolCard.astro';
+import { tools } from '../data/catalog';
+const { picks = tools.map((t) => t[0]) } = Astro.props;
+const tones = ['lavender', 'lime', 'blue', 'coral'] as const;
+---
+
+<div class="tool-grid">
+  {picks.map((slug: string, i: number) => {
+    const [id, title, label, description] = tools.find((t) => t[0] === slug)!;
+    return (
+      <ToolCard
+        number={'Tool / ' + String(i + 1).padStart(2, '0')}
+        label={label}
+        title={title}
+        description={description}
+        href={'/tools/' + id + '/'}
+        tone={tones[i % 4]}
+      />
+    );
+  })}
+</div>

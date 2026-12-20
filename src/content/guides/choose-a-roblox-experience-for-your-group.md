@@ -1,6 +1,7 @@
 ---
 title: Choose a Roblox experience that fits your group
 description: A practical way to pick what to play using group size, time, energy and device comfort instead of chasing a generic “best game” list.
+updatedAt: 2026-12-20
 publishedAt: 2026-11-28
 category: Players
 readingTime: 5 min read
@@ -20,7 +21,7 @@ The best pick for tonight is rarely the same for every group. A solo player with
 
 **Set the time limit.** If you have fifteen minutes, choose something with a clear first round or a natural stopping point. For a longer session, story, collection or building play may have room to develop. Avoid starting a long progression session when someone has to leave in ten minutes.
 
-**Agree on the mood.** Ask one plain question: “Do we want to compete, cooperate, explore or relax?” If answers differ, rotate the choice rather than arguing for one perfect title. The Playstyle Finder can turn those answers into search phrases.
+**Agree on the mood.** Ask one plain question: “Do we want to compete, cooperate, explore or relax?” If answers differ, rotate the choice rather than arguing for one perfect title. The Playstyle Finder can suggest titles from our [game reviews](/game-reviews/) and give you search phrases.
 
 **Check how everyone will play.** A friend on a phone may have a different screen size and input method from someone on a computer. Read the experience description, look at its controls, and let each player say if the setup feels comfortable.
 

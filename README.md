@@ -1,4 +1,4 @@
-# CreatorQuest Lab
+# CreatorLab
 
 An independent Roblox community publication and browser-tool site for players, creators and families.
 
@@ -40,7 +40,7 @@ The Cloudflare Worker name must match the `name` value in `wrangler.jsonc` (curr
 
 ## Before a public launch
 
-Public corrections go to this repository’s GitHub Issues through `/contact/`.
+Corrections reach the project email through `/contact/`.
 
 The production origin defaults to `https://creatorlab.quest`. Astro uses it for canonical links, the sitemap, the RSS feed and robots.txt. To change it for a different deployment, set `SITE_URL` to that site's HTTPS origin in the build environment and rebuild.
 
@@ -56,14 +56,14 @@ Roblox has a broad audience that includes minors. Before adding ads, review Goog
 
 Guides live in `src/content/guides/`. Platform-specific details link to Roblox Support or Creator Hub. Suggestions about design, game choice and group sessions are identified as editorial guidance, not Roblox rules.
 
-CreatorQuest Lab is independent and is not affiliated with or endorsed by Roblox Corporation. Do not add Roblox logos, avatars or other protected assets without checking Roblox's current [Name and Logo Guidelines](https://en.help.roblox.com/hc/en-us/articles/115001708126-Roblox-Name-and-Logo-Guidelines).
+CreatorLab is independent and is not affiliated with or endorsed by Roblox Corporation. Do not add Roblox logos, avatars or other protected assets without checking Roblox's current [Name and Logo Guidelines](https://en.help.roblox.com/hc/en-us/articles/115001708126-Roblox-Name-and-Logo-Guidelines).
 
-## Browser tools
+## Maintenance
 
-- **Playstyle Finder:** uses session choices in the current page to suggest experience styles and search phrases; it does not query Roblox's live catalog.
-- **Squad Session Studio:** creates a group run sheet, with copy and download actions; it does not save answers.
-- **Offer Red-Flag Check:** reviews selected scam signals without accepting a URL, username or message text.
-- **Obby Planner:** saves a stage draft in local browser storage and exports JSON or CSV.
-- **Launch Checklist:** saves checked items in local browser storage and exports Markdown.
+The tool directory, homepage count and sitemap use src/data/catalog.ts. Current local draft keys are retained for returning visitors. The static assets in public include ads.txt, the editor recording, examples and blank worksheets. Keep the ads.txt publisher ID aligned with the layout.
 
-None of the tools connects to Roblox or sends a draft to CreatorQuest Lab.
+Game profiles in src/data/games.js are editorial suggestions based on linked game descriptions. Recheck current listings before changing the profiles. Update the finder experiment and tests together if rankings change. Simulations and design worksheets must stay distinct from measured gameplay.
+
+Run npm test for the ranking, budget, lesson and checkpoint checks, then npm run build. Review /updates/, /tools/, /sitemap.xml and /rss.xml on the published domain. Inspect changed URLs in Search Console and review impressions, queries and clicks over time. Submit a new review separately from the AdSense Sites screen when ready.
+
+After building, run `python3 tests/check_build.py` to check links, sitemap coverage, feed targets, page headings, AdSense scope and publisher ID consistency.

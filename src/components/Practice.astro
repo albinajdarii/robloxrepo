@@ -1,0 +1,82 @@
+---
+const { mode } = Astro.props;
+---
+
+<section class="lab panel" id="practice" data-mode={mode}>
+  <span class="eyebrow" id="round"></span>
+  <h2 tabindex="-1" id="task">
+    {mode === 'studio' ? 'What does this print?' : 'What would you do next?'}
+  </h2>
+  <pre id="snippet" hidden></pre>
+  <div class="answer-grid" id="options"></div>
+  <p id="explain" role="status"></p>
+  <div class="bar">
+    <button class="action" id="advance" hidden>
+      Next
+    </button>
+    <button id="restart">Start over</button>
+  </div>
+</section>
+<script>
+  import { studio, safety } from '../data/lessons.js';
+  const elem = (id: string) => document.getElementById(id)!;
+  const isCode = elem('practice').dataset.mode === 'studio';
+  const lessons = isCode ? studio : safety;
+  let index = 0,
+    score = 0;
+  const missed: number[] = [];
+  function render() {
+    const [question, answer, b, c, why] = lessons[index];
+    elem('round').textContent = `${index + 1} / ${lessons.length} · Score ${score}`;
+    elem('explain').textContent = '';
+    elem('advance').hidden = true;
+    elem('options').replaceChildren();
+    elem('task').textContent = isCode ? 'What does this print?' : question;
+    elem('snippet').hidden = !isCode;
+    if (isCode) elem('snippet').textContent = question;
+    const choices = [answer, b, c];
+    for (let i = choices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [choices[i], choices[j]] = [choices[j], choices[i]];
+    }
+    for (const text of choices) {
+      const button = document.createElement('button');
+      button.textContent = text;
+      button.onclick = () => {
+        for (const btn of elem('options').querySelectorAll('button')) {
+          btn.disabled = true;
+          if (btn.textContent === answer) btn.className = 'correct';
+        }
+        if (text === answer) score++;
+        else {
+          button.className = 'wrong';
+          missed.push(index + 1);
+        }
+        elem('round').textContent = `${index + 1} / ${lessons.length} · Score ${score}`;
+        elem('explain').textContent = (text === answer ? 'Correct. ' : 'Best choice — ' + answer + ' ') + why;
+        elem('advance').hidden = false;
+        elem('advance').textContent = index === lessons.length - 1 ? 'See results' : 'Next →';
+        elem('advance').focus({ preventScroll: true });
+      };
+      elem('options').append(button);
+    }
+  }
+  elem('advance').onclick = () => {
+    if (++index === lessons.length) {
+      elem('task').textContent = `You got ${score} of ${lessons.length} right.`;
+      elem('snippet').hidden = true;
+      elem('options').replaceChildren();
+      elem('advance').hidden = true;
+      elem('explain').textContent = missed.length
+        ? 'Review exercises ' + missed.join(', ') + '. ' + missed.map((n) => lessons[n - 1][4]).join(' ')
+        : 'Every choice was correct. Try explaining one answer to a friend.';
+    } else render();
+    elem('task').focus();
+  };
+  elem('restart').onclick = () => {
+    score = index = missed.length = 0;
+    render();
+    elem('task').focus();
+  };
+  render();
+</script>

@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import { sections } from '../data/catalog';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Catalog from '../components/Catalog.astro';
+import GuideCard from '../components/GuideCard.astro';
+import { games } from '../data/games.js';
+export function getStaticPaths() {
+  return sections.map((section) => ({ params: { section: section.slug }, props: { section } }));
+}
+const { section } = Astro.props;
+const guides = (await getCollection('guides'))
+  .filter((g) => section.categories.includes(g.data.category))
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+---
+
+<SiteLayout title={section.title} description={section.description} active={section.slug}>
+  <section class="page-hero">
+    <div class="shell">
+      <span class="eyebrow">CreatorLab / {section.title}</span>
+      <h1>{section.headline}</h1>
+      <p class="lede">{section.description}</p>
+      <a class="button button-primary" href={'/tools/' + section.picks[0] + '/'}>
+        {
+          ['Compare two games', 'Check an offer', 'Start a lesson', 'Sketch a route'][
+            sections.findIndex((s) => s.slug === section.slug)
+          ]
+        }{' '}
+        →
+      </a>
+    </div>
+  </section>
+  {section.slug === 'game-reviews' && (
+    <section class="shell lab">
+      <h2>Ten games, ten first moves</h2>
+      <p>
+        Listings checked December 20, 2026. Open any title for the creator’s current details. Check device
+        support, maturity settings and availability before joining.
+      </p>
+      <div class="review-list">
+        {games.map((g) => (
+          <article class="panel">
+            <span class="eyebrow">{g.style}</span>
+            <h3>
+              <a href={g.url}>{g.name} ↗</a>
+            </h3>
+            <p>{g.loop}</p>
+            <p>
+              <b>Try this.</b> {g.trial}
+            </p>
+            <p>
+              <b>Watch for</b> {g.cost}
+            </p>
+            <a href={'/tools/game-comparison/?a=' + g.id}>Compare this game →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+  <section class="section section-paper">
+    <div class="shell">
+      <div class="section-head">
+        <h2>Try a tool</h2>
+        <p>Work in this browser without signing in to Roblox.</p>
+      </div>
+      <Catalog picks={section.picks} />
+      <div class="section-head more-space">
+        <h2>Field notes</h2>
+        <a class="text-link" href="/guides/">
+          All guides →
+        </a>
+      </div>
+      <div class="guide-grid">
+        {guides.map((g) => (
+          <GuideCard {...g.data} href={'/guides/' + g.id + '/'} />
+        ))}
+      </div>
+    </div>
+  </section>
+</SiteLayout>

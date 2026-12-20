@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/lab.css';
 import { brand } from '../data/site';
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
 const { title, description, active = '', kind = 'website', noIndex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -28,57 +30,97 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#10161f" />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noIndex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title="CreatorQuest Lab" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="CreatorLab" href="/rss.xml" />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content={kind === 'article' ? 'article' : 'website'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noIndex && <meta property="og:url" content={canonical} />}
     <meta property="og:site_name" content={brand.name} />
     <meta name="twitter:card" content="summary" />
     {Astro.url.pathname === '/' && (
-      <script type="application/ld+json" is:inline set:html={JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: brand.name,
-        url: canonical
-      }).replace(/</g, '\\u003c')} />
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: brand.name,
+          url: canonical,
+        }).replace(/</g, '\\u003c')}
+      />
     )}
     <slot name="head" />
     <title>{title} | {brand.name}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <header class="site-header">
       <div class="header-inner shell">
-        <a class="brand" href="/" aria-label="CreatorQuest Lab home">
-          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-          <span class="brand-copy"><strong>CreatorQuest</strong><small>ROBLOX PLAY &amp; CREATE</small></span>
+        <a class="brand" href="/" aria-label="CreatorLab home">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="brand-copy">
+            <strong>CreatorLab</strong>
+            <small>ROBLOX PLAY &amp; CREATE</small>
+          </span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
           <span class="sr-only">Open navigation</span>
           <span class="menu-lines" aria-hidden="true"></span>
         </button>
         <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-          <a href="/players/" class:list={{ 'nav-active': active === 'players' }}>For players</a>
-          <a href="/guides/" class:list={{ 'nav-active': active === 'guides' }}>Guides</a>
-          <a href="/tools/" class:list={{ 'nav-active': active === 'tools' }}>Tools</a>
-          <a href="/about/" class:list={{ 'nav-active': active === 'about' }}>About</a>
-          <a class="nav-cta" href="/tools/experience-finder/">Find a play style <span aria-hidden="true">→</span></a>
+          {[
+            ['/', 'Home', ''],
+            ['/game-reviews/', 'Game Reviews', 'game-reviews'],
+            ['/tools/', 'Interactive Tools', 'tools'],
+            ['/safety/', 'Safety Center', 'safety'],
+            ['/academy/', 'Developer Academy', 'academy'],
+            ['/experiments/', 'Experiments & Research', 'experiments'],
+            ['/guides/', 'Guides', 'guides'],
+            ['/about/', 'About Us', 'about'],
+          ].map(([href, label, key]) => (
+            <a href={href} class:list={{ 'nav-active': key ? active === key : Astro.url.pathname === '/' }}>
+              {label}
+            </a>
+          ))}
         </nav>
       </div>
     </header>
     <main id="main">
+      <noscript>
+        <p class="shell">
+          JavaScript is off. Enable it for interactive tools or{' '}
+          <a class="inline-link" href="/guides/">
+            read our guides
+          </a>
+          .
+        </p>
+      </noscript>
       <slot />
     </main>
     <footer class="site-footer">
       <div class="shell footer-main">
         <div class="footer-brand">
           <a class="brand brand-light" href="/">
-            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-            <span class="brand-copy"><strong>CreatorQuest</strong><small>ROBLOX PLAY &amp; CREATE</small></span>
+            <span class="brand-mark" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span class="brand-copy">
+              <strong>CreatorLab</strong>
+              <small>ROBLOX PLAY &amp; CREATE</small>
+            </span>
           </a>
           <p>Clear guides and thoughtful tools for Roblox players, creators and families.</p>
         </div>
@@ -92,6 +134,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
         <div class="footer-column">
           <h2>About the site</h2>
           <a href="/about/">About this project</a>
+          <a href="/authors/albin-ajdari/">Meet Albin</a>
+          <a href="/updates/">What changed</a>
           <a href="/editorial/">Editorial standards</a>
           <a href="/privacy/">Privacy</a>
           <a href="/terms/">Terms and disclaimer</a>
@@ -99,12 +143,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
         </div>
         <div class="footer-note">
           <span class="eyebrow">Independent by design</span>
-          <p>CreatorQuest Lab is an independent community resource. It is not affiliated with or endorsed by Roblox Corporation.</p>
-          <a class="rss-link" href="/rss.xml">Follow new guides <span aria-hidden="true">→</span></a>
+          <p>
+            CreatorLab is an independent community resource. It is not affiliated with or endorsed by Roblox
+            Corporation.
+          </p>
+          <a class="rss-link" href="/rss.xml">
+            Follow new guides <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
       <div class="shell footer-bottom">
-        <span>&copy; {new Date().getFullYear()} CreatorQuest Lab</span>
+        <span>&copy; {new Date().getFullYear()} CreatorLab</span>
         <span>Built for people who play and make.</span>
       </div>
     </footer>

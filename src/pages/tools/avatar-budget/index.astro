@@ -1,0 +1,113 @@
+---
+import PlayerToolPage from '../../../components/PlayerToolPage.astro';
+const parts = ['Hair', 'Face accessory', 'Top', 'Bottom', 'Back accessory', 'Extra'];
+---
+
+<PlayerToolPage
+  title="Avatar Budget Builder"
+  description="Price two outfit combinations using the prices you see in Roblox. Mark reused items as owned to remove them from the cost."
+>
+  <form class="lab" id="outfits">
+    <div class="panel">
+      <label>
+        Outfit limit in Robux
+        <input required type="number" min="0" max="999999999" value="200" />
+      </label>
+      <p>
+        Sample amounts are fictional. Enter zero to leave out a piece. Each column is a separate purchase
+        plan.
+      </p>
+      <output id="choice" aria-live="polite"></output>
+    </div>
+    <div class="duo">
+      {['A', 'B'].map((letter, i) => (
+        <section class="panel" data-look>
+          <h2>Outfit {letter}</h2>
+          <div class="meter" aria-hidden="true">
+            <i></i>
+            <i></i>
+          </div>
+          <output></output>
+          {parts.map((part, j) => (
+            <div class="part">
+              <label>
+                {part}
+                <input
+                  type="number"
+                  aria-label={letter + ' ' + part}
+                  min="0"
+                  max="999999999"
+                  required
+                  value={
+                    [
+                      [75, 20, 45, 50, 0, 0],
+                      [40, 0, 65, 45, 90, 0],
+                    ][i][j]
+                  }
+                />
+              </label>
+              <label>
+                <input aria-label={'Own ' + letter + ' ' + part} type="checkbox" />
+                Owned
+              </label>
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
+    <div class="panel">
+      <button type="reset">Restore examples</button>
+      <p>
+        Try marking B’s hair as owned. The example then costs exactly 200. Check the winning total in the{' '}
+        <a href="/tools/robux-budget/">Spending Planner</a> before you commit. Neither tool can make
+        purchases.
+      </p>
+      <a href="/guides/avatar-tradeoffs/">Read the outfit comparison →</a>
+    </div>
+  </form>
+</PlayerToolPage>
+<style>
+  .part {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: end;
+  }
+  .part label + label {
+    padding-bottom: 0.55rem;
+  }
+</style>
+<script>
+  import { meter } from '../../../scripts/money.js';
+  const form = document.querySelector<HTMLFormElement>('#outfits')!;
+  const summary = document.querySelector('#choice')!;
+  function update() {
+    const cap = form.querySelector('input')!.valueAsNumber;
+    const valid = form.checkValidity();
+    const totals = [...form.querySelectorAll('[data-look]')].map((look, i) => {
+      let total = 0;
+      look.querySelectorAll('.part').forEach((part) => {
+        const price = part.querySelector('input')!;
+        if (!part.querySelector<HTMLInputElement>('[type=checkbox]')!.checked) total += price.valueAsNumber;
+      });
+      const bar = look.querySelector('.meter')!;
+      bar.id = 'look' + i;
+      meter(bar.id, cap, valid ? total : 0, 0);
+      look.querySelector('output')!.textContent = valid
+        ? total + ' Robux · ' + Math.abs(total - cap) + (total > cap ? ' over' : ' left')
+        : 'Check amounts';
+      return total;
+    });
+    const [a, b] = totals;
+    summary.textContent = !valid
+      ? 'Use nonnegative whole numbers.'
+      : (a === b
+          ? 'Equal cost.'
+          : 'Outfit ' + (a < b ? 'A' : 'B') + ' saves ' + Math.abs(a - b) + ' Robux.') +
+        (Math.min(a, b) > cap ? ' Both exceed your limit.' : '');
+  }
+  form.oninput = update;
+  form.onreset = () => setTimeout(update);
+  form.onsubmit = (e) => e.preventDefault();
+  update();
+</script>

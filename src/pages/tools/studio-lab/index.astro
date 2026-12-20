@@ -1,0 +1,26 @@
+---
+import PlayerToolPage from '../../../components/PlayerToolPage.astro';
+import Practice from '../../../components/Practice.astro';
+---
+
+<PlayerToolPage
+  title="Studio Learning Lab"
+  description="Read six short Luau programs. Predict the output and explore how variables, conditions, loops, functions and arrays work."
+>
+  <Practice mode="studio" />
+  <section class="panel">
+    <h2>Test your prediction in Studio</h2>
+    <p>
+      These are fixed exercises with worked answers. To run a variation, open a blank project in Roblox
+      Studio, add a Script in ServerScriptService, replace the default line with one sample and start a test.
+      Check Output, stop the test and change one number or operator.
+    </p>
+    <p>
+      Try the <a href="/guides/luau-gate/">three-switch lesson</a> or follow the{' '}
+      <a href="https://create.roblox.com/docs/tutorials/fundamentals/coding-1/coding-fundamentals">
+        Creator Hub coding series
+      </a>
+      .
+    </p>
+  </section>
+</PlayerToolPage>

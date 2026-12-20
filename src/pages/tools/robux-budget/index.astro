@@ -1,37 +1,165 @@
 ---
 import PlayerToolPage from '../../../components/PlayerToolPage.astro';
 ---
-<PlayerToolPage title="Robux Spending Planner" description="Check whether a purchase fits your current Robux balance while keeping enough for something you are saving for.">
-<form class="panel" id="budget-tool"><h2>Can I buy this and keep my savings?</h2>
-    <p>Use the prices shown to you in Roblox. Enter whole Robux. For several items, add their prices first and enter the total. Your balance stays in this page.</p>
-    <label>Robux I have now<input required id="balance" type="number" min="0" max="999999999" step="1" inputmode="numeric" placeholder="250" /></label>
-    <label>Total purchase price<input required id="price" type="number" min="0" max="999999999" step="1" inputmode="numeric" placeholder="175" /></label>
-    <label>Robux to keep for later<input required id="reserve" type="number" min="0" max="999999999" step="1" inputmode="numeric" value="0" /></label>
-    <button class="button button-primary" type="submit">Check my budget</button>
+
+<PlayerToolPage
+  title="Robux Spending Planner"
+  description="Check whether a purchase fits your current Robux balance while keeping enough for something you are saving for."
+>
+  <form class="lab panel" id="budget-tool">
+    <h2>Can I buy this and keep my savings?</h2>
+    <p>
+      Use the prices shown to you in Roblox. Enter whole Robux. Add each item separately. The monthly limit is
+      your own planning rule. Your balance stays in this page.
+    </p>
+    <label>
+      Robux I have now
+      <input
+        required
+        id="balance"
+        type="number"
+        min="0"
+        max="999999999"
+        step="1"
+        inputmode="numeric"
+        value="250"
+      />
+    </label>
+    <label>
+      Item 1 price
+      <input
+        required
+        id="price"
+        type="number"
+        min="0"
+        max="999999999"
+        step="1"
+        inputmode="numeric"
+        value="175"
+      />
+    </label>
+    <label>
+      Robux to keep for later
+      <input
+        required
+        id="reserve"
+        type="number"
+        min="0"
+        max="999999999"
+        step="1"
+        inputmode="numeric"
+        value="100"
+      />
+    </label>
+    <div id="cart"></div>
+    <div class="bar">
+      <button id="add-price" type="button">
+        + Add item
+      </button>
+      <button id="remove-price" type="button" disabled>
+        Remove last
+      </button>
+    </div>
+    <div class="duo">
+      <label>
+        Monthly limit
+        <input required id="cap" type="number" min="0" max="999999999" value="300" />
+      </label>
+      <label>
+        Already spent this month
+        <input required id="spent" type="number" min="0" max="999999999" value="50" />
+      </label>
+    </div>
+    <button class="button button-primary" type="submit">
+      Check my budget
+    </button>
     <output id="budget-answer" aria-live="polite"></output>
-    <noscript><p>Subtract the price from your balance. If that result is below your savings target, the difference is what you would still need to save.</p></noscript>
+    <p>Wallet · cart and savings goal</p>
+    <div class="meter" id="wallet" aria-hidden="true">
+      <i></i>
+      <i></i>
+    </div>
+    <p>Month · cart and previous spending</p>
+    <div class="meter" id="month" aria-hidden="true">
+      <i></i>
+      <i></i>
+    </div>
+    <p>
+      Green shows the cart. Purple marks savings or earlier spending. Coral indicates a limit was exceeded.{' '}
+      <a href="/tools/avatar-budget/">Compare two outfits</a>.
+    </p>
+    <noscript>
+      <p>
+        Subtract the price from your balance. If that result is below your savings target, the difference is
+        what you would still need to save.
+      </p>
+    </noscript>
   </form>
-  <aside class="panel"><h2>A purchase can fit your balance and still miss your goal</h2><p>Imagine you have 250 Robux, a hat costs 175 and you want to keep 100 for a game pass. Buying the hat would leave 75. You could pay the displayed price, but your savings would be 25 short. A price of 150 would leave exactly the 100 you wanted to keep.</p>
-    <p>For a recurring purchase, enter just the next charge to check a single payment. Future charges and changes in your balance need a fresh calculation. Nothing here reads your wallet or buys an item.</p>
-    <p><a href="/guides/pause-before-buying-a-roblox-item/">Questions to ask before buying an item</a></p>
+  <aside class="panel">
+    <h2>A purchase can fit your balance and still miss your goal</h2>
+    <p>
+      Imagine you have 250 Robux, a hat costs 175 and you want to keep 100 for a game pass. Buying the hat
+      would leave 75. You could pay the displayed price, but your savings would be 25 short. A price of 150
+      would leave exactly the 100 you wanted to keep.
+    </p>
+    <p>
+      For a recurring purchase, enter just the next charge to check a single payment. Future charges and
+      changes in your balance need a fresh calculation. Nothing here reads your wallet or buys an item.
+    </p>
+    <p>
+      <a href="/guides/pause-before-buying-a-roblox-item/">Questions to ask before buying an item</a>
+    </p>
   </aside>
 </PlayerToolPage>
-<script is:inline>
-  const budgetForm = document.getElementById('budget-tool');
-  const budgetAnswer = document.getElementById('budget-answer');
-  budgetForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const balance = document.getElementById('balance').valueAsNumber;
-    const price = document.getElementById('price').valueAsNumber;
-    const reserve = document.getElementById('reserve').valueAsNumber;
-    const remaining = balance - price;
-    if (remaining < 0) {
-      budgetAnswer.textContent = 'The price is ' + (-remaining) + ' Robux above your balance. To buy it and keep your savings, the gap is ' + (reserve - remaining) + ' Robux.';
-    } else if (remaining < reserve) {
-      budgetAnswer.textContent = 'You would have ' + remaining + ' Robux left. That leaves you ' + (reserve - remaining) + ' short of your savings target.';
-    } else {
-      budgetAnswer.textContent = 'You would have ' + remaining + ' Robux left, including your planned savings of ' + reserve + '. You would have ' + (remaining - reserve) + ' beyond that target.';
+<script>
+  import { budget, meter } from '../../../scripts/money.js';
+  const form = document.querySelector<HTMLFormElement>('#budget-tool')!;
+  const read = (id: string) => document.querySelector<HTMLInputElement>('#' + id)!.valueAsNumber;
+  const cart = document.querySelector('#cart')!,
+    out = document.querySelector('output')!;
+  const add = document.querySelector<HTMLButtonElement>('#add-price')!,
+    remove = document.querySelector<HTMLButtonElement>('#remove-price')!;
+  function update() {
+    remove.disabled = !cart.children.length;
+    add.disabled = cart.children.length >= 29;
+    const ok = form.checkValidity();
+    document.querySelectorAll<HTMLElement>('.meter').forEach((el) => (el.hidden = !ok));
+    if (!ok) {
+      out.textContent = 'Enter whole amounts between 0 and 999,999,999.';
+      return;
     }
-  });
-  budgetForm.addEventListener('input', () => { budgetAnswer.textContent = ''; });
+    const prices = [...document.querySelectorAll<HTMLInputElement>('#price,#cart input')].map(
+      (i) => i.valueAsNumber,
+    );
+    const balance = read('balance'),
+      reserve = read('reserve'),
+      cap = read('cap'),
+      spent = read('spent');
+    const b = budget(balance, reserve, prices, cap, spent);
+    out.textContent = `Cart ${b.cart} Robux. ${b.after < 0 ? -b.after + ' above your balance' : b.after + ' left'}. ${b.gap ? b.gap + ' short of savings.' : 'Savings covered.'} ${Math.abs(b.month)} ${b.month < 0 ? 'over the monthly limit' : 'left this month'}. Maximum cart under both rules is ${b.room}.`;
+    meter('wallet', balance, b.cart, reserve);
+    meter('month', cap, b.cart, spent);
+  }
+  add.onclick = () => {
+    const label = document.createElement('label');
+    label.textContent = 'Item ' + (cart.children.length + 2) + ' price';
+    const input = document.querySelector<HTMLInputElement>('#price')!.cloneNode() as HTMLInputElement;
+    input.removeAttribute('id');
+    input.value = '0';
+    label.append(input);
+    cart.append(label);
+    input.focus();
+    input.select();
+    update();
+  };
+  remove.onclick = () => {
+    cart.lastElementChild?.remove();
+    update();
+  };
+  form.oninput = update;
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    update();
+  };
+  update();
 </script>

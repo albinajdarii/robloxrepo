@@ -2,7 +2,7 @@
 title: "Run a playtest that gives you useful notes"
 description: "A simple session format for finding confusion, friction and missed cues without asking testers to design the game for you."
 publishedAt: 2026-11-28
-updatedAt: 2026-12-02
+updatedAt: 2026-12-20
 category: Community
 readingTime: "7 min read"
 featured: false
@@ -26,6 +26,20 @@ In the place file, collecting the stamp advances the room and assigns the next s
 To repeat the test, start a fresh museum run. In the first room, step off the crossing before taking the stamp. When the avatar reappears, release the controls. Record which room you see, what is immediately under the avatar’s feet and whether it stays there for three seconds. Then complete the crossing, collect the stamp and repeat from the next room.
 
 If both attempts return to room one, inspect the stamp transition. If the avatar returns to the expected room but drops straight through, inspect the landing surface and its collision settings. Those observations lead to different edits. A note such as “room two appeared, then the avatar fell without any input” gives the builder something they can check on the next run.
+
+### Museum retest sheet
+
+Run the two trials from a fresh museum entry. Use one row per attempt. Record the room number before moving again, then check whether the avatar remains on the landing for three seconds.
+
+| Trial | Expected | Record on each run |
+| --- | --- | --- |
+| Fall before collecting the stamp | Room one | Actual room, surface and stability |
+| Collect stamp, then fall | Room two | Actual room, surface and stability |
+| Repeat the second fall | Room two | Whether a second respawn changes the result |
+
+If the room differs only on the repeated fall, preserve the sequence of events in the report. If every room matches but the character slides, repeat with the controls released before the fall as well as afterward. The diagram above describes the expected path. We have no new in-game observations for these rows.
+
+[Download a blank retest sheet](/worksheets/paintbreak.csv) or [compare five checkpoint layouts](/guides/five-obby-curves/).
 
 ## Pick one question for the session
 

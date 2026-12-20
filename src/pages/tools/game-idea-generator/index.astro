@@ -1,0 +1,163 @@
+---
+import PlayerToolPage from '../../../components/PlayerToolPage.astro';
+---
+
+<PlayerToolPage
+  title="Game Idea Generator"
+  description="Choose a setting and a team size. Get a design brief with a playable objective, a constraint, three stages and a first test."
+>
+  <div class="lab panel">
+    <div class="duo">
+      <label>
+        Setting
+        <select id="world">
+          <option>Surprise me</option>
+          <option>Sky orchard</option>
+          <option>Tidal library</option>
+          <option>Clockwork market</option>
+          <option>Moon greenhouse</option>
+          <option>Glass railway</option>
+        </select>
+      </label>
+      <label>
+        Players
+        <select id="team">
+          <option>Solo</option>
+          <option>Pair</option>
+          <option>Small team</option>
+        </select>
+      </label>
+      <label>
+        Core action
+        <select id="action">
+          <option>Surprise me</option>
+          <option>Redirect light</option>
+          <option>Lay a path</option>
+          <option>Match echoes</option>
+          <option>Shift gravity</option>
+        </select>
+      </label>
+      <label>
+        Session
+        <select id="duration">
+          <option>5 minutes</option>
+          <option>15 minutes</option>
+          <option>30 minutes</option>
+        </select>
+      </label>
+    </div>
+    <div class="bar">
+      <button class="action" id="roll">
+        Generate brief
+      </button>
+      <button id="save-brief">Download plan</button>
+    </div>
+    <article id="brief" aria-live="polite"></article>
+  </div>
+  <aside class="panel">
+    <h2>Take it into Studio</h2>
+    <p>
+      Use the first stage as a prototype. If players cannot describe what changes when they act, improve the
+      cue before adding the second stage. Write the three jobs into the{' '}
+      <a href="/tools/obby-planner/">Obby Planner</a> or use our{' '}
+      <a href="/guides/one-day-obby/">one-day build schedule</a>.
+    </p>
+  </aside>
+</PlayerToolPage>
+<script>
+  const get = (id: string) => document.getElementById(id)!;
+  const choice = (id: string) => (get(id) as HTMLSelectElement).selectedIndex;
+  const worlds = ['Sky orchard', 'Tidal library', 'Clockwork market', 'Moon greenhouse', 'Glass railway'];
+  const goals = [
+    'ripen three floating seeds before the last lift leaves',
+    'return three lost pages to the dry shelf',
+    'wake the three sleeping shop clocks',
+    'deliver water to three empty planters',
+    'reconnect three stations before the train departs',
+  ];
+  const actions = [
+    [
+      'Rotate mirrors',
+      'light one target',
+      'split a beam between two targets',
+      'a bright outline on the active receiver',
+    ],
+    [
+      'Place temporary tiles',
+      'cross a gap with two tiles',
+      'reuse a tile for a longer gap',
+      'a striped border on the oldest tile',
+    ],
+    [
+      'Replay patterns',
+      'repeat two notes',
+      'match a four-note sequence in reverse',
+      'a distinct shape flashing with each note',
+    ],
+    [
+      'Flip gravity',
+      'land on a ceiling pad',
+      'switch direction twice over a gap',
+      'a floor arrow showing the next pull',
+    ],
+  ];
+  const roles = [
+    'One player can freeze the scene to plan a move.',
+    'One player sets the route and the other activates it. Swap after each goal.',
+    'Rotate navigator, operator and observer after each goal. Give the observer a reset switch.',
+  ];
+  const twists = [
+    'Each move changes the color and shape of the goal.',
+    'Only two actions can be active at once.',
+    'The final room mirrors the first.',
+    'Players earn one undo for every completed goal.',
+    'The best route leaves a completely optional shortcut unused.',
+  ];
+  const pick = (id: string, n: number) =>
+    choice(id) - 1 < 0 ? Math.floor(Math.random() * n) : choice(id) - 1;
+  let twist = Math.floor(Math.random() * twists.length);
+  function generate() {
+    twist = (twist + 1 + Math.floor(Math.random() * (twists.length - 1))) % twists.length;
+    const world = pick('world', worlds.length);
+    const [verb, first, second, cue] = actions[pick('action', actions.length)];
+    const timing = [
+      'allow one trial per stage, with an instant retry',
+      'give each stage two approaches and a short reset',
+      'add an optional exploration route after each stage',
+    ][choice('duration')];
+    get('brief').replaceChildren();
+    for (const [tag, text] of [
+      ['h2', worlds[world] + ' · ' + verb],
+      ['p', verb + ' to ' + goals[world] + '.'],
+      ['h3', 'Roles and rules'],
+      ['p', roles[choice('team')] + ' ' + twists[twist]],
+      ['h3', 'Three stages'],
+      ['p', '1. Learn to ' + first + '. Show ' + cue + '.'],
+      ['p', '2. Ask the player to ' + second + '. Place a checkpoint before the attempt.'],
+      ['p', '3. Repeat that task in a new layout to finish the last objective. Remove one hint.'],
+      ['h3', 'Scope and first test'],
+      [
+        'p',
+        'For ' +
+          [5, 15, 30][choice('duration')] +
+          ' minutes, ' +
+          timing +
+          '. Ask a tester to point to the result of their first move. If they miss it, make the cue visible from spawn.',
+      ],
+    ]) {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      get('brief').append(el);
+    }
+  }
+  get('roll').onclick = generate;
+  document.querySelectorAll('.lab select').forEach((s) => s.addEventListener('change', generate));
+  get('save-brief').onclick = () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([get('brief').innerText], { type: 'text/plain' }));
+    link.download = 'creatorlab-brief.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+  generate();
+</script>

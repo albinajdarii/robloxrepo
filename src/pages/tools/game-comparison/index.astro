@@ -1,0 +1,74 @@
+---
+import PlayerToolPage from '../../../components/PlayerToolPage.astro';
+import { games } from '../../../data/games.js';
+---
+
+<PlayerToolPage
+  title="Game Comparison"
+  description="Choose two Roblox games. Compare their goals, then time the first meaningful action in each one."
+>
+  <div class="lab">
+    <div class="duo">
+      {['A', 'B'].map((letter, i) => (
+        <section class="panel" data-side>
+          <label>
+            Game {letter}
+            <select>
+              {games.map((g, j) => (
+                <option value={g.id} selected={i === j}>
+                  {g.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <span class="eyebrow" data-style></span>
+          <h2>
+            <a data-link href="/game-reviews/" target="_blank" rel="noopener">
+              Open listing
+            </a>
+          </h2>
+          <p data-loop></p>
+          <h3>First challenge</h3>
+          <p data-trial></p>
+          <h3>Watch for</h3>
+          <p data-cost></p>
+          <label>
+            Seconds to first useful action
+            <input type="number" min="0" max="86400" step="1" placeholder="Enter or time it" />
+          </label>
+          <div class="bar">
+            <button data-time>Start timer</button>
+            <button data-clear>Clear</button>
+          </div>
+        </section>
+      ))}
+    </div>
+    <div class="panel">
+      <h2>Your observations</h2>
+      <p id="difference" aria-live="polite"></p>
+      <p>
+        <a id="pair" href="/tools/game-comparison/">
+          Link to this pair
+        </a>{' '}
+        · Includes titles only.
+      </p>
+    </div>
+    <aside class="panel">
+      <h2>How to compare fairly</h2>
+      <p>
+        These are our assessments of the creators’ <a href="/game-reviews/">published descriptions</a>. A
+        quick start may matter more on a school night than during a long build. Check the current controls and
+        maturity labels before playing.
+      </p>
+      <p>
+        Start each clock when the player can move. Stop it on the first action that helps reach the goal. Use
+        the same device and the same level of help both times. Timers use local elapsed time while this tab
+        stays open. Changing a title clears its measurement.
+      </p>
+      <a href="/guides/ten-game-laptop-test/">Use the ten-game testing worksheet →</a>
+    </aside>
+  </div>
+</PlayerToolPage>
+<script>
+  import '../../../scripts/compare.js';
+</script>
