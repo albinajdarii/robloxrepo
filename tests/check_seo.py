@@ -1,6 +1,7 @@
 """Run with python3 tests/check_seo.py after the production build."""
 import csv
 import json
+import html
 import struct
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -72,6 +73,7 @@ guides = {u for u in urls if u.startswith(BASE + '/guides/') and u != BASE + '/g
 tools = {u for u in urls if u.startswith(BASE + '/tools/') and u != BASE + '/tools/'}
 incoming = defaultdict(set)
 descriptions = set()
+previews = json.loads(Path('scripts/preview-titles.json').read_text())
 for url, page in urls.items():
     assert page.canonicals == [url] and page.h1s == 1, url
     assert 'noindex' not in page.meta['robots'], url
@@ -80,6 +82,8 @@ for url, page in urls.items():
     assert page.meta['og:url'] == url
     assert page.meta['og:image'] == page.meta['twitter:image'] == url + 'share.png'
     card = ROOT / urlparse(url).path.strip('/') / 'share.png'
+    key = (card.parent / 'index.html').relative_to(ROOT).as_posix()
+    assert html.unescape(previews[key]) == page.meta['og:title'], key
     assert struct.unpack('>II', card.read_bytes()[16:24]) == (1200, 630)
     data = {node['@type']: node for node in page.data}
     if url == BASE + '/':

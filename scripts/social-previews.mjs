@@ -1,7 +1,8 @@
-import { readFile, readdir } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { join, dirname } from 'node:path';
-import sharp from 'sharp';
+// Astro ships Sharp as an optional dependency. Preview rendering runs only on an editing machine.
+const sharp = createRequire(import.meta.resolve('astro'))('sharp');
 
 // These are static social images. Browsers do not download them when viewing the page.
 function background(color, section) {
@@ -56,21 +57,24 @@ async function preview(root, page) {
     .resize({ width: 695, height: 305, fit: 'inside', withoutEnlargement: true })
     .png()
     .toBuffer({ resolveWithObject: true });
+  if (info.height < 24) throw new Error('Install DejaVu Sans Bold before rendering previews.');
+  const target = join('public', dirname(page), 'share.png');
+  await mkdir(dirname(target), {recursive:true});
   await sharp(bg)
     .composite([{ input: data, left: 72, top: Math.round(311 - info.height / 2) }])
     .png({ palette: true, colors: 128 })
-    .toFile(join(dirname(file), 'share.png'));
+    .toFile(target);
+  return title;
 }
 
-export default {
-  name: 'creatorlab-social-previews',
-  hooks: {
-    'astro:build:done': async ({ dir }) => {
-      const root = fileURLToPath(dir);
-      const files = (await readdir(root, { recursive: true })).filter((p) => /(^|[\\/])index\.html$/.test(p));
-      for (let i = 0; i < files.length; i += 4) {
-        await Promise.all(files.slice(i, i + 4).map((page) => preview(root, page)));
-      }
-    },
-  },
-};
+const root = 'dist';
+const files = (await readdir(root, { recursive: true }))
+  .map(path => path.replaceAll('\\', '/'))
+  .filter(path => /(^|\/)index\.html$/.test(path)).sort();
+if (!files.length) throw new Error('Build the site before rendering its previews.');
+const titles = {};
+for (const page of files) {
+  const title = await preview(root, page);
+  if (title) titles[page] = title;
+}
+await writeFile('scripts/preview-titles.json', JSON.stringify(titles, null, 2) + '\n');
